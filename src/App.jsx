@@ -35,7 +35,7 @@ export default function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen w-full flex flex-col bg-[#FAF9F6] dark:bg-[#111214] text-zinc-800 dark:text-zinc-200 antialiased transition-colors duration-150 ease-out">
+      <div className="min-h-screen w-full flex flex-col bg-[#E8EAED] dark:bg-[#0E1013] text-zinc-900 dark:text-zinc-200 antialiased transition-colors duration-150 ease-out">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-700 focus:text-white focus:text-sm focus:font-medium"
@@ -47,7 +47,7 @@ export default function App() {
 
         <main
           id="main-content"
-          className="flex-1 pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl w-full mx-auto"
+          className="flex-1 pt-24 pb-16 w-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16"
         >
           <Routes>
             <Route path="/" element={<Home />} />

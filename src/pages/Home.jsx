@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -10,12 +10,44 @@ import {
   Mic,
   VideoIcon,
   ShieldCheck,
-  Clock
+  Clock,
+  RotateCcw,
+  Sparkles,
+  X
 } from 'lucide-react';
 
 export default function Home() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState(0);
+
+  // macOS Window Button States
+  const [windowState, setWindowState] = useState('normal'); // 'normal' | 'minimized' | 'expanded' | 'closed'
+
+  // Easter Egg States (5 clicks on course badge OR typing "comm1173")
+  const [badgeClicks, setBadgeClicks] = useState(0);
+  const [easterEggUnlocked, setEasterEggUnlocked] = useState(false);
+
+  useEffect(() => {
+    let buffer = '';
+    const handleKeyDown = (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      buffer = (buffer + e.key.toLowerCase()).slice(-8);
+      if (buffer === 'comm1173') {
+        setEasterEggUnlocked(true);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const handleBadgeClick = () => {
+    const next = badgeClicks + 1;
+    setBadgeClicks(next);
+    if (next >= 5) {
+      setEasterEggUnlocked(true);
+      setBadgeClicks(0);
+    }
+  };
 
   const topics = [
     {
@@ -86,20 +118,75 @@ export default function Home() {
     }
   ];
 
+  const isExpanded = windowState === 'expanded';
+
   return (
     <div>
+      {/* Inline Keyframes for Tab Panel Transition */}
+      <style>{`
+        @keyframes panelReveal {
+          from {
+            opacity: 0;
+            transform: translateY(6px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-panel-reveal {
+          animation: panelReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+      `}</style>
+
       {/* HERO SECTION */}
       <section className="pt-8 pb-20 border-b border-zinc-300 dark:border-zinc-800">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Editorial Typography */}
-          <div className="lg:col-span-6 flex flex-col items-start">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-blue-500/10 border border-zinc-300 dark:border-blue-400/25 text-blue-700 dark:text-blue-300 text-xs font-medium shadow-2xs dark:shadow-none mb-6">
+          <div
+            className={`${
+              isExpanded ? 'lg:col-span-12' : 'lg:col-span-6'
+            } flex flex-col items-start transition-all duration-300 ease-out`}
+          >
+            <button
+              type="button"
+              onClick={handleBadgeClick}
+              title="COMM-1173"
+              className="group inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-blue-500/10 border border-zinc-300 dark:border-blue-400/25 hover:border-blue-500 dark:hover:border-blue-400/60 text-blue-700 dark:text-blue-300 text-xs font-medium shadow-2xs dark:shadow-none mb-6 active:scale-95 transition-all duration-150 ease-out cursor-pointer select-none"
+            >
               <span
-                className="w-1.5 h-1.5 rounded-full bg-blue-700 dark:bg-blue-400"
+                className="w-1.5 h-1.5 rounded-full bg-blue-700 dark:bg-blue-400 transition-transform duration-200 group-hover:scale-125"
                 aria-hidden="true"
               />
               <span>COMM-1173 · Communication Strategies</span>
-            </div>
+            </button>
+
+            {/* Easter Egg Card (Unlocked via 5 badge clicks or typing "comm1173") */}
+            {easterEggUnlocked && (
+              <div className="animate-panel-reveal w-full max-w-xl mb-6 rounded-xl bg-blue-50/90 dark:bg-blue-950/40 border border-blue-300 dark:border-blue-500/30 p-4 flex items-start justify-between gap-3">
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-lg bg-blue-700 text-white dark:bg-blue-500 dark:text-zinc-950 shrink-0 mt-0.5">
+                    <Sparkles size={15} aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-medium text-blue-900 dark:text-blue-200">
+                      Unlocked · Golden Rule #0 of Remote Work
+                    </p>
+                    <p className="text-xs text-blue-800/90 dark:text-blue-300/90 mt-1 leading-relaxed">
+                      “Before scheduling a 30-minute video call, ask yourself if a clear, well-structured 4-sentence email could solve it asynchronously.”
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setEasterEggUnlocked(false)}
+                  aria-label="Close secret tip"
+                  className="p-1 rounded-md text-blue-700 dark:text-blue-300 hover:bg-blue-200/60 dark:hover:bg-blue-500/20 transition-colors cursor-pointer"
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            )}
 
             <h1 className="text-5xl sm:text-6xl font-medium text-zinc-950 dark:text-white tracking-[-0.03em] leading-[1.06] mb-6">
               Remote{' '}
@@ -108,20 +195,20 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="text-lg text-zinc-800 dark:text-zinc-300 leading-relaxed mb-4">
+            <p className="text-lg text-zinc-800 dark:text-zinc-300 leading-relaxed mb-4 max-w-2xl">
               Effective communication is an essential part of every modern
               workplace. As businesses increasingly rely on digital tools and
               remote collaboration, knowing how to communicate professionally
               has become more important than ever.
             </p>
 
-            <p className="text-base text-zinc-700 dark:text-zinc-400 leading-relaxed mb-4">
+            <p className="text-base text-zinc-700 dark:text-zinc-400 leading-relaxed mb-4 max-w-2xl">
               This guide explores three important areas of workplace
               communication: video conferencing, customer relationship
               management, and professional emails.
             </p>
 
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8 max-w-2xl">
               Explore the topics below to learn practical communication
               strategies, professional etiquette, and best practices for
               working in a digital environment.
@@ -131,247 +218,330 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => navigate('/video-calls')}
-                className="px-6 py-3 bg-blue-700 hover:bg-blue-800 dark:bg-blue-500 dark:hover:bg-blue-400 text-white dark:text-zinc-950 font-medium rounded-lg border border-blue-800 dark:border-blue-400 shadow-sm transition-colors duration-150 ease-out inline-flex items-center gap-2 text-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
+                className="group px-6 py-3 bg-blue-700 hover:bg-blue-800 dark:bg-blue-500 dark:hover:bg-blue-400 active:scale-[0.98] text-white dark:text-zinc-950 font-medium rounded-lg border border-blue-800 dark:border-blue-400 shadow-sm transition-all duration-150 ease-out inline-flex items-center gap-2 text-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
               >
                 <span>Start Exploring</span>
-                <ArrowRight size={16} aria-hidden="true" />
+                <ArrowRight
+                  size={16}
+                  className="transition-transform duration-200 ease-out group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </button>
 
               <a
                 href="#workplace-modules"
-                className="px-5 py-3 rounded-lg border border-zinc-400/80 dark:border-zinc-700 bg-white dark:bg-[#16191E] hover:bg-zinc-100 hover:border-zinc-500 dark:hover:bg-zinc-800/80 text-sm font-medium text-zinc-900 dark:text-zinc-200 transition-colors duration-150 ease-out"
+                className="px-5 py-3 rounded-lg border border-zinc-400/80 dark:border-zinc-700 bg-white dark:bg-[#16191E] hover:bg-zinc-100 hover:border-zinc-500 dark:hover:bg-zinc-800/80 active:scale-[0.98] text-sm font-medium text-zinc-900 dark:text-zinc-200 transition-all duration-150 ease-out"
               >
                 Explore all 3 modules
               </a>
             </div>
           </div>
 
-          {/* Right Column: Theme-Adaptive Interactive Product Window */}
-          <div className="lg:col-span-6 w-full">
-            <div className="rounded-2xl bg-white dark:bg-[#16191E] text-zinc-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-800 shadow-[0_8px_28px_rgba(9,9,11,0.09)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] overflow-hidden">
-              {/* Top App Window Bar */}
-              <div className="flex items-center justify-between px-4 py-3 bg-zinc-100 dark:bg-[#111317] border-b border-zinc-300 dark:border-zinc-800">
-                <div className="flex items-center gap-1.5" aria-hidden="true">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 dark:bg-rose-500/70" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 dark:bg-amber-400/70" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 dark:bg-emerald-500/70" />
+          {/* Right Column: Interactive Product Window with Working macOS Controls */}
+          <div
+            className={`${
+              isExpanded ? 'lg:col-span-12' : 'lg:col-span-6'
+            } w-full transition-all duration-300 ease-out`}
+          >
+            {windowState === 'closed' ? (
+              <div className="animate-panel-reveal rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 p-6 flex items-center justify-between gap-4 shadow-2xs">
+                <div>
+                  <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    Simulator window closed
+                  </p>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    Reopen to preview Video Calls, CRM, and Email etiquette examples.
+                  </p>
                 </div>
-                <span className="text-xs text-zinc-600 dark:text-zinc-400 font-medium">
-                  RemoteConnect · Workplace Etiquette Simulator
-                </span>
-                <span className="text-xs text-blue-700 dark:text-blue-400 font-medium">
-                  Module 0{activeTab + 1}
-                </span>
+                <button
+                  type="button"
+                  onClick={() => setWindowState('normal')}
+                  className="px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-xs font-medium text-zinc-900 dark:text-zinc-100 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <RotateCcw size={13} aria-hidden="true" />
+                  <span>Reopen Window</span>
+                </button>
               </div>
-
-              {/* Channel Switcher Tabs */}
-              <div className="grid grid-cols-3 border-b border-zinc-300 dark:border-zinc-800 bg-zinc-100/70 dark:bg-[#13161B]">
-                {topics.map((topic, index) => {
-                  const Icon = topic.icon;
-                  const active = activeTab === index;
-                  const activeTabColor =
-                    index === 0
-                      ? 'border-blue-700 text-blue-700 dark:border-blue-400 dark:text-blue-300'
-                      : index === 1
-                      ? 'border-teal-700 text-teal-700 dark:border-teal-400 dark:text-teal-300'
-                      : 'border-amber-700 text-amber-800 dark:border-amber-400 dark:text-amber-300';
-
-                  return (
+            ) : (
+              <div className="rounded-2xl bg-white dark:bg-[#16191E] text-zinc-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-800 shadow-[0_8px_28px_rgba(9,9,11,0.09)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] overflow-hidden transition-all duration-300 ease-out">
+                {/* Top App Window Bar with Functional macOS Buttons */}
+                <div className="flex items-center justify-between px-4 py-3 bg-zinc-100 dark:bg-[#111317] border-b border-zinc-300 dark:border-zinc-800">
+                  <div className="flex items-center gap-2" role="group" aria-label="Window controls">
                     <button
-                      key={topic.route}
                       type="button"
-                      onClick={() => setActiveTab(index)}
-                      className={`flex items-center justify-center gap-2 py-3 px-3 text-xs font-medium border-b-2 transition-colors duration-150 ease-out cursor-pointer ${
-                        active
-                          ? `${activeTabColor} bg-white dark:bg-[#16191E]`
-                          : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200'
-                      }`}
+                      onClick={() => setWindowState('closed')}
+                      title="Close window"
+                      aria-label="Close simulator window"
+                      className="group relative w-3 h-3 rounded-full bg-rose-500 hover:bg-rose-600 flex items-center justify-center transition-transform duration-150 active:scale-90 cursor-pointer"
                     >
-                      <Icon size={14} aria-hidden="true" />
-                      <span className="truncate">
-                        {index === 0 ? 'Video Calls' : index === 1 ? 'CRM' : 'Emails'}
+                      <span className="opacity-0 group-hover:opacity-100 text-[8px] leading-none font-bold text-rose-950">
+                        ×
                       </span>
                     </button>
-                  );
-                })}
-              </div>
-
-              {/* Tab Content: Realistic Workplace Scenarios */}
-              <div className="p-6">
-                {activeTab === 0 && (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <p className="text-sm font-medium text-zinc-950 dark:text-white">
-                          Weekly Project Alignment
-                        </p>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
-                          Agenda circulated 24h in advance · 25 min scheduled
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20 text-xs font-medium shrink-0">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-                        In Progress
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setWindowState(windowState === 'minimized' ? 'normal' : 'minimized')
+                      }
+                      title={windowState === 'minimized' ? 'Restore window' : 'Minimize window'}
+                      aria-label={windowState === 'minimized' ? 'Restore simulator window' : 'Minimize simulator window'}
+                      className="group relative w-3 h-3 rounded-full bg-amber-400 hover:bg-amber-500 flex items-center justify-center transition-transform duration-150 active:scale-90 cursor-pointer"
+                    >
+                      <span className="opacity-0 group-hover:opacity-100 text-[8px] leading-none font-bold text-amber-950">
+                        −
                       </span>
-                    </div>
-
-                    {/* Simulated Participant Tiles */}
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 p-4 flex flex-col justify-between h-28">
-                        <div className="flex items-center justify-between">
-                          <span className="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 border border-blue-300 dark:bg-blue-500/20 dark:text-blue-300 dark:border-blue-500/30 flex items-center justify-center text-xs font-medium">
-                            AL
-                          </span>
-                          <Mic
-                            size={14}
-                            className="text-emerald-700 dark:text-emerald-400"
-                            aria-hidden="true"
-                          />
-                        </div>
-                        <div>
-                          <p className="text-xs font-medium text-zinc-950 dark:text-zinc-200">
-                            Alex Lin (Host)
-                          </p>
-                          <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                            Presenting agenda item #2
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 p-4 flex flex-col justify-between h-28">
-                        <div className="flex items-center justify-between">
-                          <span className="w-8 h-8 rounded-lg bg-teal-100 text-teal-800 border border-teal-300 dark:bg-teal-500/15 dark:text-teal-300 dark:border-teal-500/25 flex items-center justify-center text-xs font-medium">
-                            MR
-                          </span>
-                          <VideoIcon
-                            size={14}
-                            className="text-zinc-600 dark:text-zinc-400"
-                            aria-hidden="true"
-                          />
-                        </div>
-                        <div>
-                          <p className="text-xs font-medium text-zinc-950 dark:text-zinc-200">
-                            Maya Patel
-                          </p>
-                          <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                            Camera on · Muted while listening
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229]/70 border border-zinc-300 dark:border-zinc-800 p-3.5 flex items-center justify-between gap-4">
-                      <p className="text-xs text-zinc-700 dark:text-zinc-300">
-                        Best practice: Summarize decisions and action owners in writing after the call.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => navigate('/video-calls')}
-                        className="shrink-0 text-xs font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <span>Lesson</span>
-                        <ArrowUpRight size={14} />
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {activeTab === 1 && (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <p className="text-sm font-medium text-zinc-950 dark:text-white">
-                          Case #4082 · Service Incident Update
-                        </p>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
-                          CRM Customer Timeline · Priority Response
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 border border-teal-300 dark:bg-teal-500/10 dark:text-teal-300 dark:border-teal-500/20 text-xs font-medium shrink-0">
-                        <ShieldCheck size={13} />
-                        Verified Update
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setWindowState(windowState === 'expanded' ? 'normal' : 'expanded')
+                      }
+                      title={windowState === 'expanded' ? 'Exit full width' : 'Expand window'}
+                      aria-label={windowState === 'expanded' ? 'Restore default simulator size' : 'Expand simulator window'}
+                      className="group relative w-3 h-3 rounded-full bg-emerald-500 hover:bg-emerald-600 flex items-center justify-center transition-transform duration-150 active:scale-90 cursor-pointer"
+                    >
+                      <span className="opacity-0 group-hover:opacity-100 text-[8px] leading-none font-bold text-emerald-950">
+                        +
                       </span>
-                    </div>
-
-                    <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 p-4 space-y-3">
-                      <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
-                        <span>Customer Support Specialist</span>
-                        <span className="inline-flex items-center gap-1">
-                          <Clock size={12} /> 10:15 AM
-                        </span>
-                      </div>
-                      <p className="text-xs text-zinc-900 dark:text-zinc-200 leading-relaxed">
-                        “Thank you for reporting the checkout timeout. Our engineering team resolved the gateway delay at 10:05 AM, and your order is now confirmed.”
-                      </p>
-                      <div className="pt-2 border-t border-zinc-300 dark:border-zinc-700/80 flex flex-wrap gap-2">
-                        <span className="text-[11px] px-2 py-0.5 rounded bg-teal-100 text-teal-900 border border-teal-300 dark:bg-teal-500/10 dark:text-teal-300 dark:border-teal-500/20">
-                          1. Acknowledge issue
-                        </span>
-                        <span className="text-[11px] px-2 py-0.5 rounded bg-white text-zinc-800 border border-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700">
-                          2. State clear resolution
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229]/70 border border-zinc-300 dark:border-zinc-800 p-3.5 flex items-center justify-between gap-4">
-                      <p className="text-xs text-zinc-700 dark:text-zinc-300">
-                        Best practice: Log every customer touchpoint in the CRM for seamless team handoffs.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => navigate('/crm')}
-                        className="shrink-0 text-xs font-medium text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300 inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <span>Lesson</span>
-                        <ArrowUpRight size={14} />
-                      </button>
-                    </div>
+                    </button>
                   </div>
-                )}
 
-                {activeTab === 2 && (
-                  <div className="space-y-4">
-                    <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 overflow-hidden">
-                      <div className="px-4 py-2.5 bg-white dark:bg-[#181B21] border-b border-zinc-300 dark:border-zinc-800 flex items-center justify-between text-xs">
-                        <span className="text-zinc-600 dark:text-zinc-400">
-                          Subject:{' '}
-                          <strong className="font-medium text-zinc-950 dark:text-amber-200">
-                            Q4 Client Proposal — Review Requested by Thu 3 PM
-                          </strong>
-                        </span>
-                      </div>
-                      <div className="p-4 space-y-2.5 text-xs text-zinc-800 dark:text-zinc-300 leading-relaxed">
-                        <p className="text-zinc-950 dark:text-zinc-200 font-medium">
-                          Hi Jordan,
-                        </p>
-                        <p>
-                          Attached is the updated client proposal incorporating yesterday’s feedback. Could you review Section 2 and confirm the timeline by Thursday at 3:00 PM?
-                        </p>
-                        <p className="text-zinc-600 dark:text-zinc-400 pt-1">
-                          Best regards,
-                          <br />
-                          Samira Chen · Project Coordinator
-                        </p>
-                      </div>
-                    </div>
+                  <span className="text-xs text-zinc-600 dark:text-zinc-400 font-medium truncate px-2">
+                    RemoteConnect · Workplace Etiquette Simulator
+                  </span>
 
-                    <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229]/70 border border-zinc-300 dark:border-zinc-800 p-3.5 flex items-center justify-between gap-4">
-                      <p className="text-xs text-zinc-700 dark:text-zinc-300">
-                        Best practice: Lead with a specific subject line and a single clear deadline.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => navigate('/emails')}
-                        className="shrink-0 text-xs font-medium text-amber-800 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300 inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <span>Lesson</span>
-                        <ArrowUpRight size={14} />
-                      </button>
-                    </div>
+                  <span className="text-xs text-blue-700 dark:text-blue-400 font-medium shrink-0">
+                    Module 0{activeTab + 1}
+                  </span>
+                </div>
+
+                {/* Collapsible Window Body */}
+                <div
+                  className={`transition-all duration-300 ease-out overflow-hidden ${
+                    windowState === 'minimized'
+                      ? 'max-h-0 opacity-0'
+                      : 'max-h-[640px] opacity-100'
+                  }`}
+                >
+                  {/* Channel Switcher Tabs */}
+                  <div className="grid grid-cols-3 border-b border-zinc-300 dark:border-zinc-800 bg-zinc-100/70 dark:bg-[#13161B]">
+                    {topics.map((topic, index) => {
+                      const Icon = topic.icon;
+                      const active = activeTab === index;
+                      const activeTabColor =
+                        index === 0
+                          ? 'border-blue-700 text-blue-700 dark:border-blue-400 dark:text-blue-300'
+                          : index === 1
+                          ? 'border-teal-700 text-teal-700 dark:border-teal-400 dark:text-teal-300'
+                          : 'border-amber-700 text-amber-800 dark:border-amber-400 dark:text-amber-300';
+
+                      return (
+                        <button
+                          key={topic.route}
+                          type="button"
+                          onClick={() => setActiveTab(index)}
+                          className={`flex items-center justify-center gap-2 py-3 px-3 text-xs font-medium border-b-2 transition-colors duration-150 ease-out cursor-pointer ${
+                            active
+                              ? `${activeTabColor} bg-white dark:bg-[#16191E]`
+                              : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200'
+                          }`}
+                        >
+                          <Icon size={14} aria-hidden="true" />
+                          <span className="truncate">
+                            {index === 0 ? 'Video Calls' : index === 1 ? 'CRM' : 'Emails'}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
-                )}
+
+                  {/* Animated Tab Content */}
+                  <div key={activeTab} className="p-6 animate-panel-reveal">
+                    {activeTab === 0 && (
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <div>
+                            <p className="text-sm font-medium text-zinc-950 dark:text-white">
+                              Weekly Project Alignment
+                            </p>
+                            <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                              Agenda circulated 24h in advance · 25 min scheduled
+                            </p>
+                          </div>
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20 text-xs font-medium shrink-0">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                            In Progress
+                          </span>
+                        </div>
+
+                        {/* Simulated Participant Tiles */}
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 p-4 flex flex-col justify-between h-28 transition-transform duration-200 hover:-translate-y-0.5">
+                            <div className="flex items-center justify-between">
+                              <span className="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 border border-blue-300 dark:bg-blue-500/20 dark:text-blue-300 dark:border-blue-500/30 flex items-center justify-center text-xs font-medium">
+                                AL
+                              </span>
+                              <Mic
+                                size={14}
+                                className="text-emerald-700 dark:text-emerald-400"
+                                aria-hidden="true"
+                              />
+                            </div>
+                            <div>
+                              <p className="text-xs font-medium text-zinc-950 dark:text-zinc-200">
+                                Alex Lin (Host)
+                              </p>
+                              <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                                Presenting agenda item #2
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 p-4 flex flex-col justify-between h-28 transition-transform duration-200 hover:-translate-y-0.5">
+                            <div className="flex items-center justify-between">
+                              <span className="w-8 h-8 rounded-lg bg-teal-100 text-teal-800 border border-teal-300 dark:bg-teal-500/15 dark:text-teal-300 dark:border-teal-500/25 flex items-center justify-center text-xs font-medium">
+                                MR
+                              </span>
+                              <VideoIcon
+                                size={14}
+                                className="text-zinc-600 dark:text-zinc-400"
+                                aria-hidden="true"
+                              />
+                            </div>
+                            <div>
+                              <p className="text-xs font-medium text-zinc-950 dark:text-zinc-200">
+                                Maya Patel
+                              </p>
+                              <p className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                                Camera on · Muted while listening
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229]/70 border border-zinc-300 dark:border-zinc-800 p-3.5 flex items-center justify-between gap-4">
+                          <p className="text-xs text-zinc-700 dark:text-zinc-300">
+                            Best practice: Summarize decisions and action owners in writing after the call.
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => navigate('/video-calls')}
+                            className="group shrink-0 text-xs font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <span>Lesson</span>
+                            <ArrowUpRight
+                              size={14}
+                              className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {activeTab === 1 && (
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <div>
+                            <p className="text-sm font-medium text-zinc-950 dark:text-white">
+                              Case #4082 · Service Incident Update
+                            </p>
+                            <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                              CRM Customer Timeline · Priority Response
+                            </p>
+                          </div>
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 border border-teal-300 dark:bg-teal-500/10 dark:text-teal-300 dark:border-teal-500/20 text-xs font-medium shrink-0">
+                            <ShieldCheck size={13} />
+                            Verified Update
+                          </span>
+                        </div>
+
+                        <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 p-4 space-y-3">
+                          <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
+                            <span>Customer Support Specialist</span>
+                            <span className="inline-flex items-center gap-1">
+                              <Clock size={12} /> 10:15 AM
+                            </span>
+                          </div>
+                          <p className="text-xs text-zinc-900 dark:text-zinc-200 leading-relaxed">
+                            “Thank you for reporting the checkout timeout. Our engineering team resolved the gateway delay at 10:05 AM, and your order is now confirmed.”
+                          </p>
+                          <div className="pt-2 border-t border-zinc-300 dark:border-zinc-700/80 flex flex-wrap gap-2">
+                            <span className="text-[11px] px-2 py-0.5 rounded bg-teal-100 text-teal-900 border border-teal-300 dark:bg-teal-500/10 dark:text-teal-300 dark:border-teal-500/20">
+                              1. Acknowledge issue
+                            </span>
+                            <span className="text-[11px] px-2 py-0.5 rounded bg-white text-zinc-800 border border-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700">
+                              2. State clear resolution
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229]/70 border border-zinc-300 dark:border-zinc-800 p-3.5 flex items-center justify-between gap-4">
+                          <p className="text-xs text-zinc-700 dark:text-zinc-300">
+                            Best practice: Log every customer touchpoint in the CRM for seamless team handoffs.
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => navigate('/crm')}
+                            className="group shrink-0 text-xs font-medium text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300 inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <span>Lesson</span>
+                            <ArrowUpRight
+                              size={14}
+                              className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {activeTab === 2 && (
+                      <div className="space-y-4">
+                        <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 overflow-hidden">
+                          <div className="px-4 py-2.5 bg-white dark:bg-[#181B21] border-b border-zinc-300 dark:border-zinc-800 flex items-center justify-between text-xs">
+                            <span className="text-zinc-600 dark:text-zinc-400">
+                              Subject:{' '}
+                              <strong className="font-medium text-zinc-950 dark:text-amber-200">
+                                Q4 Client Proposal — Review Requested by Thu 3 PM
+                              </strong>
+                            </span>
+                          </div>
+                          <div className="p-4 space-y-2.5 text-xs text-zinc-800 dark:text-zinc-300 leading-relaxed">
+                            <p className="text-zinc-950 dark:text-zinc-200 font-medium">
+                              Hi Jordan,
+                            </p>
+                            <p>
+                              Attached is the updated client proposal incorporating yesterday’s feedback. Could you review Section 2 and confirm the timeline by Thursday at 3:00 PM?
+                            </p>
+                            <p className="text-zinc-600 dark:text-zinc-400 pt-1">
+                              Best regards,
+                              <br />
+                              Samira Chen · Project Coordinator
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229]/70 border border-zinc-300 dark:border-zinc-800 p-3.5 flex items-center justify-between gap-4">
+                          <p className="text-xs text-zinc-700 dark:text-zinc-300">
+                            Best practice: Lead with a specific subject line and a single clear deadline.
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => navigate('/emails')}
+                            className="group shrink-0 text-xs font-medium text-amber-800 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300 inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <span>Lesson</span>
+                            <ArrowUpRight
+                              size={14}
+                              className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
@@ -395,7 +565,7 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Elevated Editorial Module Cards with Crisp Borders */}
+        {/* Elevated Editorial Module Cards with Interactive Lift */}
         <div className="grid md:grid-cols-3 gap-6">
           {topics.map((topic) => {
             const Icon = topic.icon;
@@ -404,15 +574,15 @@ export default function Home() {
               <article
                 key={topic.route}
                 onClick={() => navigate(topic.route)}
-                className={`group flex flex-col rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 ${topic.accent.cardHover} shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none p-7 transition-colors duration-150 ease-out cursor-pointer`}
+                className={`group flex flex-col rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 ${topic.accent.cardHover} shadow-[0_3px_12px_rgba(9,9,11,0.06)] hover:shadow-[0_12px_28px_rgba(9,9,11,0.1)] dark:shadow-none hover:-translate-y-1 p-7 transition-all duration-200 ease-out cursor-pointer`}
               >
                 {/* Top Row: Editorial Index Number + Tinted Icon */}
                 <div className="flex items-center justify-between mb-6">
-                  <span className="text-3xl font-normal tracking-tight text-zinc-400 dark:text-zinc-700">
+                  <span className="text-3xl font-normal tracking-tight text-zinc-400 dark:text-zinc-700 transition-colors duration-200 group-hover:text-zinc-600 dark:group-hover:text-zinc-500">
                     {topic.number}
                   </span>
                   <div
-                    className={`w-10 h-10 rounded-xl border flex items-center justify-center ${topic.accent.iconBox}`}
+                    className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-transform duration-200 ease-out group-hover:scale-105 ${topic.accent.iconBox}`}
                   >
                     <Icon size={18} aria-hidden="true" />
                   </div>
@@ -453,17 +623,21 @@ export default function Home() {
                   </ul>
                 </div>
 
-                {/* Theme-Adaptive Card Action with Crisp Border */}
+                {/* Theme-Adaptive Card Action */}
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     navigate(topic.route);
                   }}
-                  className="mt-auto w-full px-4 py-3 rounded-lg border border-zinc-300 group-hover:border-blue-700 dark:border-zinc-700 dark:group-hover:border-blue-500 bg-zinc-100 hover:bg-blue-700 group-hover:bg-blue-700 dark:bg-[#1E2229] dark:hover:bg-blue-500 dark:group-hover:bg-blue-500 text-zinc-900 hover:text-white group-hover:text-white dark:text-zinc-100 dark:hover:text-zinc-950 dark:group-hover:text-zinc-950 font-medium transition-colors duration-150 ease-out inline-flex items-center justify-between text-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+                  className="mt-auto w-full px-4 py-3 rounded-lg border border-zinc-300 group-hover:border-blue-700 dark:border-zinc-700 dark:group-hover:border-blue-500 bg-zinc-100 hover:bg-blue-700 group-hover:bg-blue-700 dark:bg-[#1E2229] dark:hover:bg-blue-500 dark:group-hover:bg-blue-500 active:scale-[0.98] text-zinc-900 hover:text-white group-hover:text-white dark:text-zinc-100 dark:hover:text-zinc-950 dark:group-hover:text-zinc-950 font-medium transition-all duration-200 ease-out inline-flex items-center justify-between text-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
                 >
                   <span>{topic.button}</span>
-                  <ArrowRight size={16} aria-hidden="true" />
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform duration-200 ease-out group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </button>
               </article>
             );
@@ -471,8 +645,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* THEME-ADAPTIVE EDITORIAL STATEMENT BANNER */}
-      <section className="rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none p-8 sm:p-12">
+      {/* EDITORIAL STATEMENT BANNER */}
+      <section className="rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none p-8 sm:p-12 transition-colors duration-200">
         <div className="grid lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-400 mb-3">
