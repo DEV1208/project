@@ -69,13 +69,6 @@ export default function Home() {
         'Learn how to schedule effective virtual meetings, prepare an agenda, communicate professionally, and follow proper meeting etiquette.',
       icon: Video,
       route: '/video-calls',
-      accent: {
-        tagText: 'text-blue-700 dark:text-blue-400',
-        iconBox:
-          'bg-blue-50 text-blue-700 border-blue-300 dark:bg-blue-500/10 dark:text-blue-300 dark:border-blue-400/25',
-        checkIcon: 'text-blue-700 dark:text-blue-400',
-        cardHover: 'hover:border-blue-600 dark:hover:border-blue-500/60'
-      },
       features: [
         'Meeting preparation and scheduling',
         'Professional video call etiquette',
@@ -91,13 +84,6 @@ export default function Home() {
         'Understand how businesses manage customer relationships, respond to support requests, and communicate important service updates.',
       icon: Users,
       route: '/crm',
-      accent: {
-        tagText: 'text-teal-700 dark:text-teal-400',
-        iconBox:
-          'bg-teal-50 text-teal-700 border-teal-300 dark:bg-teal-500/10 dark:text-teal-300 dark:border-teal-400/25',
-        checkIcon: 'text-teal-700 dark:text-teal-400',
-        cardHover: 'hover:border-teal-600 dark:hover:border-teal-500/60'
-      },
       features: [
         'Understanding CRM systems',
         'Customer support communication',
@@ -113,13 +99,6 @@ export default function Home() {
         'Discover how to write clear, respectful, and effective workplace emails that communicate information without unnecessary confusion.',
       icon: Mail,
       route: '/emails',
-      accent: {
-        tagText: 'text-amber-800 dark:text-amber-400',
-        iconBox:
-          'bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-400/25',
-        checkIcon: 'text-amber-700 dark:text-amber-400',
-        cardHover: 'hover:border-amber-600 dark:hover:border-amber-500/60'
-      },
       features: [
         'Writing meaningful subject lines',
         'Professional greetings and closing',
@@ -258,24 +237,16 @@ export default function Home() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => navigate('/video-calls')}
-                className="group px-6 py-3 bg-blue-700 hover:bg-blue-800 dark:bg-blue-500 dark:hover:bg-blue-400 active:scale-[0.98] text-white dark:text-zinc-950 font-medium rounded-lg border border-blue-800 dark:border-blue-400 shadow-sm transition-all duration-150 ease-out inline-flex items-center gap-2 text-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
+              <a
+                href="#workplace-modules"
+                className="group px-6 py-3 bg-blue-700 hover:bg-blue-800 dark:bg-blue-500 dark:hover:bg-blue-400 active:scale-[0.98] text-white dark:text-zinc-950 font-medium rounded-lg border border-blue-800 dark:border-blue-400 shadow-sm transition-all duration-150 ease-out inline-flex items-center gap-2 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
               >
-                <span>Start Exploring</span>
+                <span>Explore all 3 modules</span>
                 <ArrowRight
                   size={16}
                   className="transition-transform duration-200 ease-out group-hover:translate-x-1"
                   aria-hidden="true"
                 />
-              </button>
-
-              <a
-                href="#workplace-modules"
-                className="px-5 py-3 rounded-lg border border-zinc-400/80 dark:border-zinc-700 bg-white dark:bg-[#16191E] hover:bg-zinc-100 hover:border-zinc-500 dark:hover:bg-zinc-800/80 active:scale-[0.98] text-sm font-medium text-zinc-900 dark:text-zinc-200 transition-all duration-150 ease-out"
-              >
-                Explore all 3 modules
               </a>
             </div>
           </div>
@@ -366,17 +337,11 @@ export default function Home() {
                       : 'max-h-[640px] opacity-100'
                   }`}
                 >
-                  {/* Channel Switcher Tabs */}
+                  {/* Unified Cobalt Channel Switcher Tabs */}
                   <div className="grid grid-cols-3 border-b border-zinc-300 dark:border-zinc-800 bg-zinc-100/70 dark:bg-[#13161B]">
                     {topics.map((topic, index) => {
                       const Icon = topic.icon;
                       const active = activeTab === index;
-                      const activeTabColor =
-                        index === 0
-                          ? 'border-blue-700 text-blue-700 dark:border-blue-400 dark:text-blue-300'
-                          : index === 1
-                          ? 'border-teal-700 text-teal-700 dark:border-teal-400 dark:text-teal-300'
-                          : 'border-amber-700 text-amber-800 dark:border-amber-400 dark:text-amber-300';
 
                       return (
                         <button
@@ -385,7 +350,7 @@ export default function Home() {
                           onClick={() => setActiveTab(index)}
                           className={`flex items-center justify-center gap-2 py-3 px-3 text-xs font-medium border-b-2 transition-colors duration-150 ease-out cursor-pointer ${
                             active
-                              ? `${activeTabColor} bg-white dark:bg-[#16191E]`
+                              ? 'border-blue-700 text-blue-700 dark:border-blue-400 dark:text-blue-300 bg-white dark:bg-[#16191E]'
                               : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200'
                           }`}
                         >
@@ -411,8 +376,8 @@ export default function Home() {
                               Agenda circulated 24h in advance · 25 min scheduled
                             </p>
                           </div>
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20 text-xs font-medium shrink-0">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-300 dark:bg-blue-500/10 dark:text-blue-300 dark:border-blue-400/25 text-xs font-medium shrink-0">
+                            <span className="w-1.5 h-1.5 rounded-full bg-blue-700 dark:bg-blue-400" />
                             In Progress
                           </span>
                         </div>
@@ -420,12 +385,12 @@ export default function Home() {
                         <div className="grid grid-cols-2 gap-3">
                           <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 p-4 flex flex-col justify-between h-28 transition-transform duration-200 hover:-translate-y-0.5">
                             <div className="flex items-center justify-between">
-                              <span className="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 border border-blue-300 dark:bg-blue-500/20 dark:text-blue-300 dark:border-blue-500/30 flex items-center justify-center text-xs font-medium">
+                              <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-800 border border-blue-300 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-400/25 flex items-center justify-center text-xs font-medium">
                                 AL
                               </span>
                               <Mic
                                 size={14}
-                                className="text-emerald-700 dark:text-emerald-400"
+                                className="text-blue-700 dark:text-blue-400"
                                 aria-hidden="true"
                               />
                             </div>
@@ -441,7 +406,7 @@ export default function Home() {
 
                           <div className="rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 p-4 flex flex-col justify-between h-28 transition-transform duration-200 hover:-translate-y-0.5">
                             <div className="flex items-center justify-between">
-                              <span className="w-8 h-8 rounded-lg bg-teal-100 text-teal-800 border border-teal-300 dark:bg-teal-500/15 dark:text-teal-300 dark:border-teal-500/25 flex items-center justify-center text-xs font-medium">
+                              <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-800 border border-blue-300 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-400/25 flex items-center justify-center text-xs font-medium">
                                 MR
                               </span>
                               <VideoIcon
@@ -491,7 +456,7 @@ export default function Home() {
                               CRM Customer Timeline · Priority Response
                             </p>
                           </div>
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 border border-teal-300 dark:bg-teal-500/10 dark:text-teal-300 dark:border-teal-500/20 text-xs font-medium shrink-0">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-300 dark:bg-blue-500/10 dark:text-blue-300 dark:border-blue-400/25 text-xs font-medium shrink-0">
                             <ShieldCheck size={13} />
                             Verified Update
                           </span>
@@ -508,7 +473,7 @@ export default function Home() {
                             “Thank you for reporting the checkout timeout. Our engineering team resolved the gateway delay at 10:05 AM, and your order is now confirmed.”
                           </p>
                           <div className="pt-2 border-t border-zinc-300 dark:border-zinc-700/80 flex flex-wrap gap-2">
-                            <span className="text-[11px] px-2 py-0.5 rounded bg-teal-100 text-teal-900 border border-teal-300 dark:bg-teal-500/10 dark:text-teal-300 dark:border-teal-500/20">
+                            <span className="text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-300 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-400/25">
                               1. Acknowledge issue
                             </span>
                             <span className="text-[11px] px-2 py-0.5 rounded bg-white text-zinc-800 border border-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700">
@@ -524,7 +489,7 @@ export default function Home() {
                           <button
                             type="button"
                             onClick={() => navigate('/crm')}
-                            className="group shrink-0 text-xs font-medium text-teal-700 hover:text-teal-800 dark:text-teal-400 dark:hover:text-teal-300 inline-flex items-center gap-1 cursor-pointer"
+                            className="group shrink-0 text-xs font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 inline-flex items-center gap-1 cursor-pointer"
                           >
                             <span>Lesson</span>
                             <ArrowUpRight
@@ -542,7 +507,7 @@ export default function Home() {
                           <div className="px-4 py-2.5 bg-white dark:bg-[#181B21] border-b border-zinc-300 dark:border-zinc-800 flex items-center justify-between text-xs">
                             <span className="text-zinc-600 dark:text-zinc-400">
                               Subject:{' '}
-                              <strong className="font-medium text-zinc-950 dark:text-amber-200">
+                              <strong className="font-medium text-zinc-950 dark:text-blue-300">
                                 Q4 Client Proposal — Review Requested by Thu 3 PM
                               </strong>
                             </span>
@@ -569,7 +534,7 @@ export default function Home() {
                           <button
                             type="button"
                             onClick={() => navigate('/emails')}
-                            className="group shrink-0 text-xs font-medium text-amber-800 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300 inline-flex items-center gap-1 cursor-pointer"
+                            className="group shrink-0 text-xs font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 inline-flex items-center gap-1 cursor-pointer"
                           >
                             <span>Lesson</span>
                             <ArrowUpRight
@@ -588,7 +553,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TOPICS SECTION */}
+      {/* TOPICS SECTION — Unified Cobalt Theme Cards */}
       <section id="workplace-modules" className="py-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
@@ -615,20 +580,18 @@ export default function Home() {
               <article
                 key={topic.route}
                 onClick={() => navigate(topic.route)}
-                className={`group flex flex-col rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 ${topic.accent.cardHover} shadow-[0_3px_12px_rgba(9,9,11,0.06)] hover:shadow-[0_12px_28px_rgba(9,9,11,0.1)] dark:shadow-none hover:-translate-y-1 p-7 transition-all duration-200 ease-out cursor-pointer`}
+                className="group flex flex-col rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 hover:border-blue-600 dark:hover:border-blue-500/60 shadow-[0_3px_12px_rgba(9,9,11,0.06)] hover:shadow-[0_12px_28px_rgba(9,9,11,0.1)] dark:shadow-none hover:-translate-y-1 p-7 transition-all duration-200 ease-out cursor-pointer"
               >
                 <div className="flex items-center justify-between mb-6">
-                  <span className="text-3xl font-normal tracking-tight text-zinc-400 dark:text-zinc-700 transition-colors duration-200 group-hover:text-zinc-600 dark:group-hover:text-zinc-500">
+                  <span className="text-3xl font-normal tracking-tight text-zinc-400 dark:text-zinc-700 transition-colors duration-200 group-hover:text-blue-700 dark:group-hover:text-blue-400">
                     {topic.number}
                   </span>
-                  <div
-                    className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-transform duration-200 ease-out group-hover:scale-105 ${topic.accent.iconBox}`}
-                  >
+                  <div className="w-10 h-10 rounded-xl border flex items-center justify-center bg-blue-50 text-blue-700 border-blue-300 dark:bg-blue-500/10 dark:text-blue-300 dark:border-blue-400/25 transition-transform duration-200 ease-out group-hover:scale-105">
                     <Icon size={18} aria-hidden="true" />
                   </div>
                 </div>
 
-                <p className={`text-xs font-medium ${topic.accent.tagText} mb-2`}>
+                <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
                   {topic.tag}
                 </p>
 
@@ -653,7 +616,7 @@ export default function Home() {
                       >
                         <Check
                           size={15}
-                          className={`${topic.accent.checkIcon} shrink-0 mt-0.5`}
+                          className="text-blue-700 dark:text-blue-400 shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>{feature}</span>
