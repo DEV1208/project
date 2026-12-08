@@ -1,30 +1,69 @@
-
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Video,
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   CalendarDays,
   Clock,
   Users,
   Camera,
   Mic,
+  MicOff,
   MessageSquare,
   Monitor,
   ClipboardList,
-  CheckCircle2,
-  AlertCircle,
+  Check,
   Search,
   FileText,
   Handshake,
   Bell,
   ScreenShare,
-  UserCheck
+  UserCheck,
+  Sparkles,
+  X
 } from 'lucide-react';
 
 export default function VideoCalls() {
   const navigate = useNavigate();
+  const [activeAgendaIndex, setActiveAgendaIndex] = useState(0);
+  const [checkedEtiquette, setCheckedEtiquette] = useState({});
+
+  // Easter Egg State (Click the Mic icon 5 times OR type "mute")
+  const [micClicks, setMicClicks] = useState(0);
+  const [easterEggUnlocked, setEasterEggUnlocked] = useState(false);
+  const [isUnmutedSim, setIsUnmutedSim] = useState(false);
+
+  useEffect(() => {
+    let buffer = '';
+    const handleKeyDown = (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      buffer = (buffer + e.key.toLowerCase()).slice(-4);
+      if (buffer === 'mute') {
+        setEasterEggUnlocked(true);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const handleMicEasterEgg = (e) => {
+    e.stopPropagation();
+    const next = micClicks + 1;
+    setMicClicks(next);
+    if (next >= 5) {
+      setEasterEggUnlocked(true);
+      setMicClicks(0);
+    }
+  };
+
+  const toggleEtiquette = (title) => {
+    setCheckedEtiquette((prev) => ({
+      ...prev,
+      [title]: !prev[title]
+    }));
+  };
 
   const meetingSteps = [
     {
@@ -59,6 +98,37 @@ export default function VideoCalls() {
     }
   ];
 
+  const agendaItems = [
+    {
+      time: '00–05 min',
+      duration: '5 min',
+      title: 'Team Updates',
+      description: 'Discuss current tasks and progress.',
+      lead: 'All Team Members'
+    },
+    {
+      time: '05–15 min',
+      duration: '10 min',
+      title: 'Technical Issues',
+      description: 'Review ongoing IT problems and support requests.',
+      lead: 'Support Lead'
+    },
+    {
+      time: '15–25 min',
+      duration: '10 min',
+      title: 'Project Discussion',
+      description: 'Discuss upcoming work and important deadlines.',
+      lead: 'Project Manager'
+    },
+    {
+      time: '25–30 min',
+      duration: '5 min',
+      title: 'Action Items',
+      description: 'Assign responsibilities and summarize decisions.',
+      lead: 'Meeting Host'
+    }
+  ];
+
   const etiquette = [
     {
       icon: Camera,
@@ -70,7 +140,8 @@ export default function VideoCalls() {
       icon: Mic,
       title: 'Keep Your Microphone Muted',
       description:
-        'Mute your microphone when you are not speaking to reduce background noise and interruptions.'
+        'Mute your microphone when you are not speaking to reduce background noise and interruptions.',
+      isMicCard: true
     },
     {
       icon: Clock,
@@ -125,508 +196,562 @@ export default function VideoCalls() {
     }
   ];
 
+  const reviewedCount = Object.values(checkedEtiquette).filter(Boolean).length;
+
   return (
-    <div className="max-w-5xl mx-auto py-8 animate-in fade-in duration-500">
+    <div className="w-full text-left">
+      <style>{`
+        @keyframes panelSlideUp {
+          from {
+            opacity: 0;
+            transform: translateY(6px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-panel-in {
+          animation: panelSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+      `}</style>
 
-      {/* Page Header */}
-      <section className="mb-12">
-
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 text-xs font-mono uppercase tracking-wider mb-6">
-          <Video size={14} />
-          Remote Collaboration & Communication
+      {/* PAGE HEADER */}
+      <section className="pt-8 pb-12 border-b border-zinc-300 dark:border-zinc-800 mb-16">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-blue-500/10 border border-zinc-300 dark:border-blue-400/25 text-blue-700 dark:text-blue-300 text-xs font-medium shadow-2xs dark:shadow-none mb-6">
+          <Video size={14} aria-hidden="true" />
+          <span>Module 01 · Remote Collaboration &amp; Communication</span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-tight mb-5">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium text-zinc-950 dark:text-white tracking-[-0.03em] leading-[1.08] mb-6">
           Professional{' '}
-          <span className="text-blue-600 dark:text-blue-400 font-light">
+          <span className="text-blue-700 dark:text-blue-400 font-normal">
             Video Calls
           </span>
         </h1>
 
-        <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+        <p className="text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-4xl">
           Video conferencing has become an important part of modern
           workplaces. Employees use virtual meetings to communicate
           with colleagues, managers, customers, and business partners
           without needing to be physically present.
         </p>
-
       </section>
 
-      {/* Introduction */}
-      <section className="mb-14">
+      {/* INTRODUCTION */}
+      <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
+        <div className="rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none p-6 sm:p-8">
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-4">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-400 mb-3">
+                <Handshake size={16} aria-hidden="true" />
+                <span>Core Overview</span>
+              </div>
+              <h2 className="text-2xl font-medium text-zinc-950 dark:text-white tracking-tight">
+                Why Are Video Calls Important?
+              </h2>
+            </div>
 
-        <div className="p-7 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900">
+            <div className="lg:col-span-8 lg:border-l lg:border-zinc-300 dark:lg:border-zinc-800 lg:pl-8 space-y-4">
+              <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                Video conferencing allows people to communicate in
+                real time using their cameras and microphones. Unlike
+                traditional text-based communication, video calls allow
+                participants to observe facial expressions and body
+                language.
+              </p>
 
-          <div className="flex items-center gap-3 mb-4">
-            <Handshake size={25} className="text-blue-600 dark:text-blue-400" />
+              <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                Tools such as Microsoft Teams, Zoom, and Google Meet
+                also provide features like screen sharing, document
+                collaboration, and meeting recordings. These features
+                make it easier for remote teams to work together.
+              </p>
 
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              Why Are Video Calls Important?
-            </h2>
+              <div className="pt-2">
+                <a
+                  href="https://www.microsoft.com/en-us/microsoft-365/business-insights-ideas/resources/how-video-conferencing-helps-build-better-relationships"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
+                >
+                  <span>Learn more from Microsoft</span>
+                  <ArrowUpRight
+                    size={15}
+                    className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
+            </div>
           </div>
-
-          <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
-            Video conferencing allows people to communicate in
-            real time using their cameras and microphones. Unlike
-            traditional text-based communication, video calls allow
-            participants to observe facial expressions and body
-            language.
-          </p>
-
-          <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-            Tools such as Microsoft Teams, Zoom, and Google Meet
-            also provide features like screen sharing, document
-            collaboration, and meeting recordings. These features
-            make it easier for remote teams to work together.
-          </p>
-
-          <a
-            href="https://www.microsoft.com/en-us/microsoft-365/business-insights-ideas/resources/how-video-conferencing-helps-build-better-relationships"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
-          >
-            Learn more from Microsoft
-            <ArrowRight size={15} />
-          </a>
-
         </div>
-
       </section>
 
-      {/* Meeting Scheduling */}
-      <section className="mb-16">
-
+      {/* MEETING SCHEDULING */}
+      <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="mb-8">
-
-          <p className="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
             Before the meeting
           </p>
-
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">
+          <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-3">
             How to Schedule an Effective Meeting
           </h2>
-
-          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
             A successful meeting starts before anyone joins the call.
             Proper planning ensures participants know why the meeting
             is happening and what they need to prepare.
           </p>
-
         </div>
 
-        <div className="space-y-4">
-
+        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
           {meetingSteps.map((step) => (
             <div
               key={step.number}
-              className="flex gap-4 p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-800 transition-colors"
+              className="group flex flex-col p-6 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 hover:border-blue-600 dark:hover:border-blue-500/60 shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none hover:-translate-y-1 transition-all duration-200 ease-out"
             >
-
-              <div className="w-10 h-10 shrink-0 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm">
+              <span className="text-2xl font-normal tracking-tight text-blue-700 dark:text-blue-400 mb-4 transition-transform duration-200 group-hover:translate-x-0.5">
                 {step.number}
-              </div>
+              </span>
 
-              <div>
-                <h3 className="font-bold text-slate-900 dark:text-white mb-1">
-                  {step.title}
-                </h3>
+              <h3 className="text-base font-medium text-zinc-950 dark:text-white mb-2">
+                {step.title}
+              </h3>
 
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                {step.description}
+              </p>
             </div>
           ))}
-
         </div>
-
       </section>
 
-      {/* Agenda Management */}
-      <section className="mb-16">
-
-        <div className="mb-7">
-
-          <p className="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">
+      {/* AGENDA MANAGEMENT */}
+      <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
+        <div className="mb-8">
+          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
             Meeting organization
           </p>
-
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">
+          <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-3">
             Why Is a Meeting Agenda Important?
           </h2>
-
-          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
             An agenda provides a clear structure for a meeting.
             Without one, discussions can become disorganized,
             important topics may be missed, and participants
             may waste valuable time.
           </p>
-
         </div>
 
-        {/* Example Agenda */}
-        <div className="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
-
-          <div className="bg-slate-100 dark:bg-slate-800 px-6 py-5 flex items-center gap-3 border-b border-slate-200 dark:border-slate-700">
-
-            <div className="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-950 flex items-center justify-center">
-              <ClipboardList size={21} className="text-blue-600 dark:text-blue-400" />
+        {/* Example Agenda Interactive Card */}
+        <div className="rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_6px_24px_rgba(9,9,11,0.07)] dark:shadow-none overflow-hidden">
+          <div className="bg-zinc-100 dark:bg-[#111317] px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-300 dark:border-zinc-800">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-500/15 border border-blue-300 dark:border-blue-400/30 flex items-center justify-center text-blue-700 dark:text-blue-400">
+                <ClipboardList size={18} aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="font-medium text-zinc-950 dark:text-white text-base">
+                  Example: IT Team Meeting
+                </h3>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                  Sample meeting agenda · Click a time block to inspect
+                </p>
+              </div>
             </div>
 
-            <div>
-              <h3 className="font-bold text-slate-900 dark:text-white">
-                Example: IT Team Meeting
-              </h3>
-
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Sample meeting agenda
-              </p>
-            </div>
-
-          </div>
-
-          <div className="p-6 bg-white dark:bg-slate-900">
-
-            <div className="flex flex-wrap gap-4 mb-6 text-xs text-slate-500 dark:text-slate-400">
-
-              <span className="flex items-center gap-2">
-                <CalendarDays size={14} />
+            <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-600 dark:text-zinc-400">
+              <span className="inline-flex items-center gap-1.5">
+                <CalendarDays size={14} className="text-blue-700 dark:text-blue-400" aria-hidden="true" />
                 Weekly Team Meeting
               </span>
-
-              <span className="flex items-center gap-2">
-                <Clock size={14} />
+              <span className="inline-flex items-center gap-1.5">
+                <Clock size={14} className="text-blue-700 dark:text-blue-400" aria-hidden="true" />
                 30 Minutes
               </span>
-
-              <span className="flex items-center gap-2">
-                <Users size={14} />
+              <span className="inline-flex items-center gap-1.5">
+                <Users size={14} className="text-blue-700 dark:text-blue-400" aria-hidden="true" />
                 IT Department
               </span>
-
             </div>
-
-            <div className="space-y-4">
-
-              {[
-                ['00–05 min', 'Team Updates', 'Discuss current tasks and progress.'],
-                ['05–15 min', 'Technical Issues', 'Review ongoing IT problems and support requests.'],
-                ['15–25 min', 'Project Discussion', 'Discuss upcoming work and important deadlines.'],
-                ['25–30 min', 'Action Items', 'Assign responsibilities and summarize decisions.']
-              ].map(([time, title, description]) => (
-                <div
-                  key={title}
-                  className="flex gap-4 items-start"
-                >
-
-                  <span className="text-xs font-mono font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 px-3 py-2 rounded-lg whitespace-nowrap">
-                    {time}
-                  </span>
-
-                  <div>
-                    <h4 className="font-semibold text-slate-900 dark:text-white text-sm">
-                      {title}
-                    </h4>
-
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                      {description}
-                    </p>
-                  </div>
-
-                </div>
-              ))}
-
-            </div>
-
           </div>
 
-        </div>
+          <div className="p-6 grid lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-7 space-y-3">
+              {agendaItems.map((item, index) => {
+                const isSelected = activeAgendaIndex === index;
+                return (
+                  <button
+                    key={item.title}
+                    type="button"
+                    onClick={() => setActiveAgendaIndex(index)}
+                    className={`w-full text-left flex items-start gap-4 p-4 rounded-xl border transition-all duration-150 ease-out cursor-pointer ${
+                      isSelected
+                        ? 'bg-blue-50/70 dark:bg-blue-500/10 border-blue-600 dark:border-blue-400/60 translate-x-1'
+                        : 'bg-zinc-50 dark:bg-[#1E2229] border-zinc-300 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-700'
+                    }`}
+                  >
+                    <span
+                      className={`text-xs font-medium px-2.5 py-1.5 rounded-lg border whitespace-nowrap transition-colors ${
+                        isSelected
+                          ? 'bg-blue-700 text-white border-blue-800 dark:bg-blue-500 dark:text-zinc-950 dark:border-blue-400'
+                          : 'bg-white dark:bg-[#16191E] text-blue-700 dark:text-blue-400 border-zinc-300 dark:border-zinc-700'
+                      }`}
+                    >
+                      {item.time}
+                    </span>
 
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-medium text-zinc-950 dark:text-white text-sm">
+                        {item.title}
+                      </h4>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
+                        {item.description}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              key={activeAgendaIndex}
+              className="lg:col-span-5 animate-panel-in rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 p-6 space-y-4"
+            >
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-medium text-blue-700 dark:text-blue-400">
+                  Block 0{activeAgendaIndex + 1} of 0{agendaItems.length}
+                </span>
+                <span className="px-2.5 py-0.5 rounded-md bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium">
+                  {agendaItems[activeAgendaIndex].duration} allocated
+                </span>
+              </div>
+
+              <div>
+                <p className="text-lg font-medium text-zinc-950 dark:text-white">
+                  {agendaItems[activeAgendaIndex].title}
+                </p>
+                <p className="text-sm text-zinc-700 dark:text-zinc-300 mt-2 leading-relaxed">
+                  {agendaItems[activeAgendaIndex].description}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-zinc-300 dark:border-zinc-700 flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
+                <span>Time Slot: {agendaItems[activeAgendaIndex].time}</span>
+                <span>Facilitator: {agendaItems[activeAgendaIndex].lead}</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* Meeting Etiquette */}
-      <section className="mb-16">
-
+      {/* MEETING ETIQUETTE */}
+      <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="mb-8">
-
-          <p className="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
             During the meeting
           </p>
-
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">
+          <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-3">
             Professional Video Call Etiquette
           </h2>
-
-          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Professional etiquette helps create a respectful
-            environment where everyone can participate effectively.
-          </p>
-
+          <div className="flex flex-wrap items-center gap-4">
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Professional etiquette helps create a respectful environment where everyone can participate effectively.
+            </p>
+            <span className="text-xs font-medium px-2.5 py-1 rounded-md bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 text-blue-700 dark:text-blue-400">
+              {reviewedCount} of {etiquette.length} habits reviewed
+            </span>
+          </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-5">
+        {/* Hidden Easter Egg Banner (Unlocked by clicking Mic icon 5x or typing "mute") */}
+        {easterEggUnlocked && (
+          <div className="animate-panel-in mb-6 rounded-2xl bg-blue-50/90 dark:bg-blue-950/40 border border-blue-300 dark:border-blue-500/30 p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="p-2 rounded-lg bg-blue-700 text-white dark:bg-blue-500 dark:text-zinc-950 shrink-0 mt-0.5">
+                <Sparkles size={16} aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-sm font-medium text-blue-950 dark:text-blue-200">
+                  Unlocked · Classic Remote Call Moment: “You’re on mute!”
+                </p>
+                <p className="text-xs text-blue-800/90 dark:text-blue-300/90 mt-1">
+                  {isUnmutedSim
+                    ? 'Mic is LIVE! Everyone can hear your mechanical keyboard now.'
+                    : 'Pro tip: Hold the Spacebar in Zoom/Teams to temporarily unmute while speaking.'}
+                </p>
+              </div>
+            </div>
 
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIsUnmutedSim(!isUnmutedSim)}
+                className={`px-3 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                  isUnmutedSim
+                    ? 'bg-emerald-600 text-white border-emerald-700'
+                    : 'bg-white dark:bg-[#16191E] text-zinc-900 dark:text-zinc-100 border-zinc-300 dark:border-zinc-700'
+                }`}
+              >
+                {isUnmutedSim ? <Mic size={13} /> : <MicOff size={13} />}
+                <span>{isUnmutedSim ? 'Live Mic' : 'Test Unmute'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setEasterEggUnlocked(false)}
+                aria-label="Close easter egg"
+                className="p-1.5 rounded-lg text-blue-700 dark:text-blue-300 hover:bg-blue-200/60 dark:hover:bg-blue-500/20 transition-colors cursor-pointer"
+              >
+                <X size={15} />
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {etiquette.map((item) => {
             const Icon = item.icon;
+            const isChecked = !!checkedEtiquette[item.title];
 
             return (
               <article
                 key={item.title}
-                className="p-6 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-800 transition-colors"
+                onClick={() => toggleEtiquette(item.title)}
+                className={`group p-6 rounded-2xl bg-white dark:bg-[#16191E] border transition-all duration-200 ease-out cursor-pointer hover:-translate-y-1 ${
+                  isChecked
+                    ? 'border-blue-600 dark:border-blue-400/70 shadow-[0_6px_20px_rgba(29,78,216,0.08)] dark:shadow-none'
+                    : 'border-zinc-300 dark:border-zinc-800 hover:border-blue-500 dark:hover:border-blue-500/50 shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none'
+                }`}
               >
+                <div className="flex items-center justify-between mb-4">
+                  {item.isMicCard ? (
+                    <button
+                      type="button"
+                      onClick={handleMicEasterEgg}
+                      title="Microphone etiquette"
+                      className="p-1 -m-1 rounded-lg text-blue-700 dark:text-blue-400 transition-transform duration-150 hover:scale-115 active:scale-90 cursor-pointer"
+                    >
+                      <Icon size={20} aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <Icon
+                      size={20}
+                      className="text-blue-700 dark:text-blue-400 transition-transform duration-200 group-hover:scale-110"
+                      aria-hidden="true"
+                    />
+                  )}
 
-                <div className="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
-                  <Icon size={23} />
+                  <span
+                    className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all duration-150 ${
+                      isChecked
+                        ? 'bg-blue-700 border-blue-700 text-white dark:bg-blue-500 dark:border-blue-500 dark:text-zinc-950 scale-105'
+                        : 'border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#1E2229]'
+                    }`}
+                  >
+                    {isChecked && <Check size={12} strokeWidth={2.5} aria-hidden="true" />}
+                  </span>
                 </div>
 
-                <h3 className="font-bold text-slate-900 dark:text-white mb-2">
+                <h3 className="text-base font-medium text-zinc-950 dark:text-white mb-2">
                   {item.title}
                 </h3>
 
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   {item.description}
                 </p>
-
               </article>
             );
           })}
-
         </div>
-
       </section>
 
-      {/* Non-verbal Communication */}
-      <section className="mb-16">
-
-        <div className="p-7 sm:p-9 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-
-          <div className="flex items-center gap-3 mb-5">
-
-            <div className="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-950 flex items-center justify-center">
-              <Users size={23} className="text-blue-600 dark:text-blue-400" />
+      {/* NON-VERBAL COMMUNICATION */}
+      <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
+        <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none">
+          <div className="max-w-3xl mb-8">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+              <Users size={15} aria-hidden="true" />
+              <span>Visual Cues</span>
             </div>
 
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-2xl font-medium text-zinc-950 dark:text-white tracking-tight mb-3">
               The Importance of Non-Verbal Communication
             </h2>
 
+            <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              Communication is not limited to the words we speak.
+              Facial expressions, eye contact, posture, and body
+              language can influence how people understand a message.
+              Video conferencing makes some of these non-verbal cues
+              visible even when participants are working remotely.
+            </p>
           </div>
 
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-            Communication is not limited to the words we speak.
-            Facial expressions, eye contact, posture, and body
-            language can influence how people understand a message.
-            Video conferencing makes some of these non-verbal cues
-            visible even when participants are working remotely.
-          </p>
-
           <div className="grid sm:grid-cols-3 gap-4">
-
-            <div className="p-5 rounded-xl bg-white dark:bg-slate-900">
-              <Camera size={23} className="text-blue-600 dark:text-blue-400 mb-3" />
-
-              <h3 className="font-bold text-slate-900 dark:text-white text-sm mb-2">
+            <div className="p-5 rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 transition-transform duration-200 hover:-translate-y-0.5">
+              <Camera size={18} className="text-blue-700 dark:text-blue-400 mb-3" aria-hidden="true" />
+              <h3 className="font-medium text-zinc-950 dark:text-white text-sm mb-1.5">
                 Facial Expressions
               </h3>
-
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 Help communicate reactions and emotions during discussions.
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-white dark:bg-slate-900">
-              <Users size={23} className="text-blue-600 dark:text-blue-400 mb-3" />
-
-              <h3 className="font-bold text-slate-900 dark:text-white text-sm mb-2">
+            <div className="p-5 rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 transition-transform duration-200 hover:-translate-y-0.5">
+              <Users size={18} className="text-blue-700 dark:text-blue-400 mb-3" aria-hidden="true" />
+              <h3 className="font-medium text-zinc-950 dark:text-white text-sm mb-1.5">
                 Eye Contact
               </h3>
-
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 Can help participants appear attentive and engaged.
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-white dark:bg-slate-900">
-              <Handshake size={23} className="text-blue-600 dark:text-blue-400 mb-3" />
-
-              <h3 className="font-bold text-slate-900 dark:text-white text-sm mb-2">
+            <div className="p-5 rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 transition-transform duration-200 hover:-translate-y-0.5">
+              <Handshake size={18} className="text-blue-700 dark:text-blue-400 mb-3" aria-hidden="true" />
+              <h3 className="font-medium text-zinc-950 dark:text-white text-sm mb-1.5">
                 Body Language
               </h3>
-
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 Can communicate interest, attention, and professionalism.
               </p>
             </div>
-
           </div>
-
         </div>
-
       </section>
 
-      {/* Screen Sharing */}
-      <section className="mb-16">
-
-        <div className="mb-7">
-
-          <p className="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">
+      {/* SCREEN SHARING & COLLABORATION TOOLS */}
+      <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
+        <div className="mb-8">
+          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
             Collaboration tools
           </p>
-
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">
+          <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-2">
             Making Use of Meeting Features
           </h2>
-
-          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
             Modern conferencing platforms provide tools that make
             remote collaboration easier and more productive.
           </p>
-
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-5">
-
-          <div className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-
-            <ScreenShare size={25} className="text-blue-600 dark:text-blue-400 mb-4" />
-
-            <h3 className="font-bold text-slate-900 dark:text-white mb-2">
+        <div className="grid sm:grid-cols-2 gap-6">
+          <div className="p-6 rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#16191E] shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none hover:-translate-y-0.5 transition-transform duration-200">
+            <ScreenShare size={20} className="text-blue-700 dark:text-blue-400 mb-4" aria-hidden="true" />
+            <h3 className="text-lg font-medium text-zinc-950 dark:text-white mb-2">
               Screen Sharing
             </h3>
-
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               Allows participants to present documents, demonstrate
               applications, and explain technical problems visually.
             </p>
-
           </div>
 
-          <div className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-
-            <FileText size={25} className="text-blue-600 dark:text-blue-400 mb-4" />
-
-            <h3 className="font-bold text-slate-900 dark:text-white mb-2">
+          <div className="p-6 rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#16191E] shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none hover:-translate-y-0.5 transition-transform duration-200">
+            <FileText size={20} className="text-blue-700 dark:text-blue-400 mb-4" aria-hidden="true" />
+            <h3 className="text-lg font-medium text-zinc-950 dark:text-white mb-2">
               Shared Documents
             </h3>
-
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               Allow team members to review and work on documents
               together during discussions.
             </p>
-
           </div>
-
         </div>
-
       </section>
 
-      {/* After Meeting */}
-      <section className="mb-16">
-
+      {/* AFTER MEETING */}
+      <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="mb-8">
-
-          <p className="text-xs font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
             After the meeting
           </p>
-
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">
+          <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-2">
             What Should You Do After a Meeting?
           </h2>
-
-          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
             A meeting should not end when everyone leaves the call.
             Following up ensures that decisions are remembered and
             assigned tasks are completed.
           </p>
-
         </div>
 
-        <div className="space-y-4">
-
-          {followUpSteps.map((step, index) => {
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {followUpSteps.map((step) => {
             const Icon = step.icon;
 
             return (
               <div
                 key={step.title}
-                className="flex gap-4 p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
+                className="p-6 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none hover:-translate-y-0.5 transition-transform duration-200"
               >
-
-                <div className="w-10 h-10 shrink-0 rounded-lg bg-blue-100 dark:bg-blue-950 flex items-center justify-center">
-                  <Icon size={21} className="text-blue-600 dark:text-blue-400" />
-                </div>
-
-                <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white mb-1">
-                    {step.title}
-                  </h3>
-
-                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
-
+                <Icon size={20} className="text-blue-700 dark:text-blue-400 mb-4" aria-hidden="true" />
+                <h3 className="text-base font-medium text-zinc-950 dark:text-white mb-2">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  {step.description}
+                </p>
               </div>
             );
           })}
-
         </div>
-
       </section>
 
-      {/* Research Insight */}
-      <section className="mb-16 p-7 sm:p-9 rounded-2xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900">
+      {/* RESEARCH INSIGHT */}
+      <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
+        <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none">
+          <div className="grid lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-4">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-400 mb-3">
+                <Search size={15} aria-hidden="true" />
+                <span>Evidence &amp; Findings</span>
+              </div>
+              <h2 className="text-2xl font-medium text-zinc-950 dark:text-white tracking-tight">
+                What Does Our Research Tell Us?
+              </h2>
+            </div>
 
-        <div className="flex items-center gap-3 mb-4">
+            <div className="lg:col-span-8 lg:border-l lg:border-zinc-300 dark:lg:border-zinc-800 lg:pl-8 space-y-4">
+              <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                Our research from Microsoft explains how video conferencing
+                helps build professional relationships. Seeing facial
+                expressions and body language can make virtual communication
+                more personal and help participants connect with one another.
+              </p>
 
-          <Search size={23} className="text-blue-600 dark:text-blue-400" />
+              <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                Research summarized by UC Berkeley also highlights how remote
+                work can change workplace communication. The study of Microsoft
+                employees found that remote work shifted communication patterns
+                towards more asynchronous messaging and reduced cross-team
+                interaction.
+              </p>
 
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            What Does Our Research Tell Us?
-          </h2>
-
+              <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                These findings show why intentional communication is important.
+                Scheduling regular meetings, sharing information, and creating
+                opportunities for collaboration can help remote teams stay
+                connected.
+              </p>
+            </div>
+          </div>
         </div>
-
-        <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
-          Our research from Microsoft explains how video conferencing
-          helps build professional relationships. Seeing facial
-          expressions and body language can make virtual communication
-          more personal and help participants connect with one another.
-        </p>
-
-        <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
-          Research summarized by UC Berkeley also highlights how remote
-          work can change workplace communication. The study of Microsoft
-          employees found that remote work shifted communication patterns
-          towards more asynchronous messaging and reduced cross-team
-          interaction.
-        </p>
-
-        <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-          These findings show why intentional communication is important.
-          Scheduling regular meetings, sharing information, and creating
-          opportunities for collaboration can help remote teams stay
-          connected.
-        </p>
-
       </section>
 
-      {/* References */}
+      {/* REFERENCES */}
       <section className="mb-12">
-
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-5">
+        <h2 className="text-xl sm:text-2xl font-medium text-zinc-950 dark:text-white tracking-tight mb-6">
           References
         </h2>
 
-        <div className="space-y-4">
-
-          <div className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-
-            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="flex flex-col justify-between p-6 rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#16191E]">
+            <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mb-4">
               Microsoft 365 Team. (2020, January 15).{' '}
-              <span className="font-semibold">
+              <span className="font-medium text-zinc-950 dark:text-white">
                 How Video Conferencing Helps Build Better Relationships.
               </span>{' '}
               Microsoft Business Insights and Ideas.
@@ -636,18 +761,21 @@ export default function VideoCalls() {
               href="https://www.microsoft.com/en-us/microsoft-365/business-insights-ideas/resources/how-video-conferencing-helps-build-better-relationships"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-blue-600 dark:text-blue-400 hover:underline break-all mt-2 inline-block"
+              className="group inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
             >
-              Microsoft Research
+              <span>Microsoft Research</span>
+              <ArrowUpRight
+                size={14}
+                className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
-
           </div>
 
-          <div className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-
-            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          <div className="flex flex-col justify-between p-6 rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#16191E]">
+            <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mb-4">
               Counts, L. (2021, September 21).{' '}
-              <span className="font-semibold">
+              <span className="font-medium text-zinc-950 dark:text-white">
                 How Remote Work Affects Our Communication and Collaboration.
               </span>{' '}
               Greater Good Magazine, University of California, Berkeley.
@@ -657,18 +785,21 @@ export default function VideoCalls() {
               href="https://greatergood.berkeley.edu/article/item/how_remote_work_affects_our_communication_and_collaboration"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-blue-600 dark:text-blue-400 hover:underline break-all mt-2 inline-block"
+              className="group inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
             >
-              UC Berkeley Research
+              <span>UC Berkeley Research</span>
+              <ArrowUpRight
+                size={14}
+                className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
-
           </div>
 
-          <div className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-
-            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          <div className="flex flex-col justify-between p-6 rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#16191E]">
+            <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed mb-4">
               Gavin, M. (2026, July 31).{' '}
-              <span className="font-semibold">
+              <span className="font-medium text-zinc-950 dark:text-white">
                 12 Tips for Managing Remote Teams.
               </span>{' '}
               Harvard Business School Online.
@@ -678,38 +809,47 @@ export default function VideoCalls() {
               href="https://online.hbs.edu/blog/post/managing-remote-employees"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-blue-600 dark:text-blue-400 hover:underline break-all mt-2 inline-block"
+              className="group inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
             >
-              Harvard Business School Online
+              <span>Harvard Business School Online</span>
+              <ArrowUpRight
+                size={14}
+                className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
-
           </div>
-
         </div>
-
       </section>
 
-      {/* Navigation */}
-      <div className="flex justify-between items-center border-t border-slate-200 dark:border-slate-800 pt-7">
-
+      {/* BOTTOM PAGE NAVIGATION */}
+      <div className="flex justify-between items-center border-t border-zinc-300 dark:border-zinc-800 pt-8">
         <button
+          type="button"
           onClick={() => navigate('/')}
-          className="flex items-center gap-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+          className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#16191E] hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-[0.98] text-sm font-medium text-zinc-800 dark:text-zinc-200 transition-all duration-150 ease-out cursor-pointer"
         >
-          <ArrowLeft size={17} />
-          Home
+          <ArrowLeft
+            size={16}
+            className="transition-transform duration-150 group-hover:-translate-x-0.5"
+            aria-hidden="true"
+          />
+          <span>Home</span>
         </button>
 
         <button
+          type="button"
           onClick={() => navigate('/crm')}
-          className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg text-sm transition-colors"
+          className="group inline-flex items-center gap-2 px-5 py-2.5 bg-blue-700 hover:bg-blue-800 dark:bg-blue-500 dark:hover:bg-blue-400 active:scale-[0.98] text-white dark:text-zinc-950 font-medium rounded-lg border border-blue-800 dark:border-blue-400 shadow-sm text-sm transition-all duration-150 ease-out cursor-pointer"
         >
-          Next: CRM
-          <ArrowRight size={16} />
+          <span>Next: CRM</span>
+          <ArrowRight
+            size={16}
+            className="transition-transform duration-150 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
         </button>
-
       </div>
-
     </div>
   );
 }
