@@ -7,40 +7,50 @@ export default function Navbar({ isDark, setIsDark }) {
 
   const navLinks = [
     { path: '/', label: 'Home' },
-    { path: '/CRM', label: 'CRM' },
-    { path: '/VideoCalls', label: 'Video Calls' },
-    { path: '/Emails', label: 'Emails' }
+    { path: '/video-calls', label: 'Video Calls' },
+    { path: '/crm', label: 'CRM' },
+    { path: '/emails', label: 'Emails' }
   ];
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800/80 shadow-sm dark:shadow-lg transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-20 items-center">
-          
+    <nav
+      aria-label="Main navigation"
+      className="fixed top-0 w-full z-50 bg-[#FAF9F6]/90 dark:bg-[#111214]/90 backdrop-blur-md border-b border-stone-900/10 dark:border-white/10 transition-colors duration-150 ease-out"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-16 items-center">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 dark:from-cyan-400 dark:to-blue-600 rounded-xl flex items-center justify-center shadow-md dark:shadow-[0_0_15px_rgba(6,182,212,0.4)] group-hover:shadow-lg dark:group-hover:shadow-[0_0_25px_rgba(6,182,212,0.6)] transition-all">
-              <Globe className="text-white" size={22} strokeWidth={2.5} />
-            </div>
-            <span className="font-bold text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-300 transition-colors">
-              Remote<span className="font-light text-blue-600 dark:text-cyan-400">Connect</span>
+          <Link
+            to="/"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="flex items-center gap-2.5 text-zinc-900 dark:text-zinc-50 hover:text-blue-700 dark:hover:text-blue-400 transition-colors duration-150 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 rounded-lg"
+          >
+            <Globe
+              size={20}
+              strokeWidth={2}
+              className="text-blue-700 dark:text-blue-400 shrink-0"
+              aria-hidden="true"
+            />
+            <span className="font-medium text-lg tracking-tight">
+              Remote<span className="font-normal text-zinc-500 dark:text-zinc-400">Connect</span>
             </span>
           </Link>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
             {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-2 mr-4">
+            <div className="hidden md:flex items-center gap-1 mr-2">
               {navLinks.map((link) => (
                 <NavLink
                   key={link.path}
                   to={link.path}
-                  className={({ isActive }) => `
-                    px-4 py-2 rounded-md text-sm font-medium transition-all duration-200
-                    ${isActive 
-                      ? 'bg-blue-50 dark:bg-cyan-500/10 text-blue-700 dark:text-cyan-400 border border-blue-200 dark:border-cyan-500/30 shadow-sm dark:shadow-[0_0_10px_rgba(6,182,212,0.1)]' 
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50 border border-transparent'
-                    }
-                  `}
+                  end={link.path === '/'}
+                  className={({ isActive }) =>
+                    `px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-150 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 ${
+                      isActive
+                        ? 'bg-blue-700/10 dark:bg-blue-400/15 text-blue-700 dark:text-blue-400'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-stone-900/5 dark:hover:bg-white/5'
+                    }`
+                  }
                 >
                   {link.label}
                 </NavLink>
@@ -49,20 +59,33 @@ export default function Navbar({ isDark, setIsDark }) {
 
             {/* Theme Toggle */}
             <button
+              type="button"
               onClick={() => setIsDark(!isDark)}
-              className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              aria-label="Toggle Dark Mode"
+              className="p-2 rounded-lg border border-stone-900/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-stone-900/5 dark:hover:bg-white/5 transition-colors duration-150 ease-out cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             >
-              {isDark ? <Sun size={20} /> : <Moon size={20} />}
+              {isDark ? (
+                <Sun size={18} aria-hidden="true" />
+              ) : (
+                <Moon size={18} aria-hidden="true" />
+              )}
             </button>
 
             {/* Mobile Menu Button */}
             <div className="md:hidden flex items-center">
               <button
+                type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white focus:outline-none p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                aria-expanded={isMobileMenuOpen}
+                aria-controls="mobile-navigation"
+                aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                className="p-2 rounded-lg border border-stone-900/10 dark:border-white/10 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-stone-900/5 dark:hover:bg-white/5 transition-colors duration-150 ease-out cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
               >
-                {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+                {isMobileMenuOpen ? (
+                  <X size={20} aria-hidden="true" />
+                ) : (
+                  <Menu size={20} aria-hidden="true" />
+                )}
               </button>
             </div>
           </div>
@@ -71,20 +94,24 @@ export default function Navbar({ isDark, setIsDark }) {
 
       {/* Mobile Navigation Dropdown */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-20 left-0 w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-xl">
-          <div className="px-4 pt-2 pb-4 space-y-1">
+        <div
+          id="mobile-navigation"
+          className="md:hidden bg-[#FAF9F6] dark:bg-[#181A1D] border-b border-stone-900/10 dark:border-white/10"
+        >
+          <div className="max-w-6xl mx-auto px-4 py-3 space-y-1">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
                 to={link.path}
+                end={link.path === '/'}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={({ isActive }) => `
-                  block w-full text-left px-4 py-3 rounded-lg text-base font-medium transition-colors
-                  ${isActive 
-                    ? 'bg-blue-50 dark:bg-cyan-500/10 text-blue-700 dark:text-cyan-400 border border-blue-200 dark:border-cyan-500/20' 
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
-                  }
-                `}
+                className={({ isActive }) =>
+                  `block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150 ease-out ${
+                    isActive
+                      ? 'bg-blue-700/10 dark:bg-blue-400/15 text-blue-700 dark:text-blue-400'
+                      : 'text-zinc-600 dark:text-zinc-300 hover:bg-stone-900/5 dark:hover:bg-white/5 hover:text-zinc-900 dark:hover:text-zinc-100'
+                  }`
+                }
               >
                 {link.label}
               </NavLink>

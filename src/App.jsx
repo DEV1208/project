@@ -16,25 +16,39 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(() => {
+    const saved = localStorage.getItem('comm1173-theme');
+    return saved !== null ? saved === 'dark' : true;
+  });
 
   useEffect(() => {
     const root = document.documentElement;
     if (isDark) {
       root.classList.add('dark');
+      localStorage.setItem('comm1173-theme', 'dark');
     } else {
       root.classList.remove('dark');
+      localStorage.setItem('comm1173-theme', 'light');
     }
   }, [isDark]);
 
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen w-full flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 font-sans transition-colors duration-300">
-        
+      <div className="min-h-screen w-full flex flex-col bg-[#FAF9F6] dark:bg-[#111214] text-zinc-800 dark:text-zinc-200 antialiased transition-colors duration-150 ease-out">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-700 focus:text-white focus:text-sm focus:font-medium"
+        >
+          Skip to main content
+        </a>
+
         <Navbar isDark={isDark} setIsDark={setIsDark} />
 
-        <main className="flex-1 pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto">
+        <main
+          id="main-content"
+          className="flex-1 pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl w-full mx-auto"
+        >
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/video-calls" element={<VideoCalls />} />
