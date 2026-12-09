@@ -58,116 +58,43 @@ export default function VideoCalls() {
     }
   };
 
-  const toggleEtiquette = (title) => {
-    setCheckedEtiquette((prev) => ({
-      ...prev,
-      [title]: !prev[title]
-    }));
-  };
+    const toggleEtiquette = (title) => {
+      setCheckedEtiquette((prev) => ({
+        ...prev,
+        [title]: !prev[title]
+      }));
+    };
 
-  const meetingSteps = [
-    {
-      number: '01',
-      title: 'Choose a Suitable Time',
-      description:
-        'Check participants availability and consider different time zones when scheduling meetings with remote teams.'
-    },
-    {
-      number: '02',
-      title: 'Send a Meeting Invitation',
-      description:
-        'Include the meeting date, time, duration, platform, and joining link so everyone has the information they need.'
-    },
-    {
-      number: '03',
-      title: 'Create an Agenda',
-      description:
-        'List the topics that need to be discussed. Assign time for each topic and identify the main objectives.'
-    },
-    {
-      number: '04',
-      title: 'Prepare Participants',
-      description:
-        'Share relevant documents and information before the meeting so participants can prepare their contributions.'
-    },
-    {
-      number: '05',
-      title: 'Send Reminders',
-      description:
-        'Send a reminder before the meeting to reduce missed appointments and ensure everyone is ready.'
-    }
-  ];
+    const meetingSteps = [
+      {
+        number: '01',
+        title: 'Consider time slots that are appropriate for the intended audience.',
+        },
+      {
+        number: '02',
+        title: 'Send invitations with the necessary and expected information (date, time, duration, subject, estimated time, tool and possibly a summary of what the meeting will cover)',
+      
+      },
+      {
+        number: '03',
+        title: 'Add where necessary and applicable, an agenda, stating what the meeting will be about, with time stamps to stay on track as much as possible',
+        
+      },
+      {
+        number: '04',
+        title: 'Provide the necessary materials required for the meeting, if necessary, such as files, links etc.',
+        
+      },
+      {
+        number: '05',
+        title: 'Program reminders before the meeting to avoid interruptions and as a good practice to keep everyone on time and to prevent missed meetings',
+        
+      }
+    ];
 
-  const agendaItems = [
-    {
-      time: '00–05 min',
-      duration: '5 min',
-      title: 'Team Updates',
-      description: 'Discuss current tasks and progress.',
-      lead: 'All Team Members'
-    },
-    {
-      time: '05–15 min',
-      duration: '10 min',
-      title: 'Technical Issues',
-      description: 'Review ongoing IT problems and support requests.',
-      lead: 'Support Lead'
-    },
-    {
-      time: '15–25 min',
-      duration: '10 min',
-      title: 'Project Discussion',
-      description: 'Discuss upcoming work and important deadlines.',
-      lead: 'Project Manager'
-    },
-    {
-      time: '25–30 min',
-      duration: '5 min',
-      title: 'Action Items',
-      description: 'Assign responsibilities and summarize decisions.',
-      lead: 'Meeting Host'
-    }
-  ];
+ 
 
-  const etiquette = [
-    {
-      icon: Camera,
-      title: 'Use Your Camera When Appropriate',
-      description:
-        'Having your camera on can help participants recognize facial expressions and other non-verbal communication cues. Follow workplace policies and consider accessibility or privacy needs.'
-    },
-    {
-      icon: Mic,
-      title: 'Keep Your Microphone Muted',
-      description:
-        'Mute your microphone when you are not speaking to reduce background noise and interruptions.',
-      isMicCard: true
-    },
-    {
-      icon: Clock,
-      title: 'Be Punctual',
-      description:
-        'Join the meeting on time. Arriving late can interrupt discussions and delay the agenda.'
-    },
-    {
-      icon: MessageSquare,
-      title: 'Listen and Take Turns',
-      description:
-        'Avoid interrupting other participants. Allow people to finish speaking before responding.'
-    },
-    {
-      icon: Monitor,
-      title: 'Maintain a Professional Environment',
-      description:
-        'Choose a suitable location, check your background, and make sure your equipment is working properly.'
-    },
-    {
-      icon: Users,
-      title: 'Stay Engaged',
-      description:
-        'Pay attention to the discussion, contribute when necessary, and avoid unrelated activities during the meeting.'
-    }
-  ];
+  
 
   const followUpSteps = [
     {
@@ -231,10 +158,7 @@ export default function VideoCalls() {
         </h1>
 
         <p className="text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-4xl">
-          Video conferencing has become an important part of modern
-          workplaces. Employees use virtual meetings to communicate
-          with colleagues, managers, customers, and business partners
-          without needing to be physically present.
+         Given the ever-growing digital world and circumstances revolving around inabilities to always meet in person, video conferencing has become a common practice. Whether it’s during important events or moments where you expected to be in person. This has emphasized the importance of utilizing appropriate communication strategies not only in person, but online as well. 
         </p>
       </section>
 
@@ -254,18 +178,13 @@ export default function VideoCalls() {
 
             <div className="lg:col-span-8 lg:border-l lg:border-zinc-300 dark:lg:border-zinc-800 lg:pl-8 space-y-4">
               <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                Video conferencing allows people to communicate in
-                real time using their cameras and microphones. Unlike
-                traditional text-based communication, video calls allow
-                participants to observe facial expressions and body
-                language.
+                Video conferencing has expanded beyond simple short briefings. They are now common practice for various scenarios with differing importance. This requires the ability to observe people in the meeting through facial expressions and body language. 
+
               </p>
 
               <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                Tools such as Microsoft Teams, Zoom, and Google Meet
-                also provide features like screen sharing, document
-                collaboration, and meeting recordings. These features
-                make it easier for remote teams to work together.
+               There are many video conferencing tools available today, such as Microsoft Teams, Zoom and Google Meets among others.
+
               </p>
 
               <div className="pt-2">
@@ -328,6 +247,8 @@ export default function VideoCalls() {
 
       {/* AGENDA MANAGEMENT */}
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
+        <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none">
+        
         <div className="mb-8">
           <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
             Meeting organization
@@ -336,117 +257,18 @@ export default function VideoCalls() {
             Why Is a Meeting Agenda Important?
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
-            An agenda provides a clear structure for a meeting.
-            Without one, discussions can become disorganized,
-            important topics may be missed, and participants
-            may waste valuable time.
+           An agenda, much like a lesson plan, helps keep the meeting on topic and guides the conversation without accidentally leaving out information or going over the allocated time.
           </p>
         </div>
-
-        {/* Example Agenda Interactive Card */}
-        <div className="rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_6px_24px_rgba(9,9,11,0.07)] dark:shadow-none overflow-hidden">
-          <div className="bg-zinc-100 dark:bg-[#111317] px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-300 dark:border-zinc-800">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-500/15 border border-blue-300 dark:border-blue-400/30 flex items-center justify-center text-blue-700 dark:text-blue-400">
-                <ClipboardList size={18} aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="font-medium text-zinc-950 dark:text-white text-base">
-                  Example: IT Team Meeting
-                </h3>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                  Sample meeting agenda · Click a time block to inspect
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-600 dark:text-zinc-400">
-              <span className="inline-flex items-center gap-1.5">
-                <CalendarDays size={14} className="text-blue-700 dark:text-blue-400" aria-hidden="true" />
-                Weekly Team Meeting
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock size={14} className="text-blue-700 dark:text-blue-400" aria-hidden="true" />
-                30 Minutes
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Users size={14} className="text-blue-700 dark:text-blue-400" aria-hidden="true" />
-                IT Department
-              </span>
-            </div>
-          </div>
-
-          <div className="p-6 grid lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-7 space-y-3">
-              {agendaItems.map((item, index) => {
-                const isSelected = activeAgendaIndex === index;
-                return (
-                  <button
-                    key={item.title}
-                    type="button"
-                    onClick={() => setActiveAgendaIndex(index)}
-                    className={`w-full text-left flex items-start gap-4 p-4 rounded-xl border transition-all duration-150 ease-out cursor-pointer ${
-                      isSelected
-                        ? 'bg-blue-50/70 dark:bg-blue-500/10 border-blue-600 dark:border-blue-400/60 translate-x-1'
-                        : 'bg-zinc-50 dark:bg-[#1E2229] border-zinc-300 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-700'
-                    }`}
-                  >
-                    <span
-                      className={`text-xs font-medium px-2.5 py-1.5 rounded-lg border whitespace-nowrap transition-colors ${
-                        isSelected
-                          ? 'bg-blue-700 text-white border-blue-800 dark:bg-blue-500 dark:text-zinc-950 dark:border-blue-400'
-                          : 'bg-white dark:bg-[#16191E] text-blue-700 dark:text-blue-400 border-zinc-300 dark:border-zinc-700'
-                      }`}
-                    >
-                      {item.time}
-                    </span>
-
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-medium text-zinc-950 dark:text-white text-sm">
-                        {item.title}
-                      </h4>
-                      <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
-                        {item.description}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div
-              key={activeAgendaIndex}
-              className="lg:col-span-5 animate-panel-in rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 p-6 space-y-4"
-            >
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-blue-700 dark:text-blue-400">
-                  Block 0{activeAgendaIndex + 1} of 0{agendaItems.length}
-                </span>
-                <span className="px-2.5 py-0.5 rounded-md bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium">
-                  {agendaItems[activeAgendaIndex].duration} allocated
-                </span>
-              </div>
-
-              <div>
-                <p className="text-lg font-medium text-zinc-950 dark:text-white">
-                  {agendaItems[activeAgendaIndex].title}
-                </p>
-                <p className="text-sm text-zinc-700 dark:text-zinc-300 mt-2 leading-relaxed">
-                  {agendaItems[activeAgendaIndex].description}
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-zinc-300 dark:border-zinc-700 flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
-                <span>Time Slot: {agendaItems[activeAgendaIndex].time}</span>
-                <span>Facilitator: {agendaItems[activeAgendaIndex].lead}</span>
-              </div>
-            </div>
-          </div>
         </div>
+        
       </section>
 
       {/* MEETING ETIQUETTE */}
+      
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
+        <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none">
+         
         <div className="mb-8">
           <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
             During the meeting
@@ -455,212 +277,39 @@ export default function VideoCalls() {
             Professional Video Call Etiquette
           </h2>
           <div className="flex flex-wrap items-center gap-4">
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Professional etiquette helps create a respectful environment where everyone can participate effectively.
+             <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+             Just as you would expect to present yourself in person, appropriate etiquette should be applied to a video conference, to create a professional/respectful and welcoming environment as well as to leave a good impression
             </p>
-            <span className="text-xs font-medium px-2.5 py-1 rounded-md bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 text-blue-700 dark:text-blue-400">
-              {reviewedCount} of {etiquette.length} habits reviewed
-            </span>
+            
           </div>
         </div>
-
-        {/* Hidden Easter Egg Banner (Unlocked by clicking Mic icon 5x or typing "mute") */}
-        {easterEggUnlocked && (
-          <div className="animate-panel-in mb-6 rounded-2xl bg-blue-50/90 dark:bg-blue-950/40 border border-blue-300 dark:border-blue-500/30 p-5 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
-              <div className="p-2 rounded-lg bg-blue-700 text-white dark:bg-blue-500 dark:text-zinc-950 shrink-0 mt-0.5">
-                <Sparkles size={16} aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-sm font-medium text-blue-950 dark:text-blue-200">
-                  Unlocked · Classic Remote Call Moment: “You’re on mute!”
-                </p>
-                <p className="text-xs text-blue-800/90 dark:text-blue-300/90 mt-1">
-                  {isUnmutedSim
-                    ? 'Mic is LIVE! Everyone can hear your mechanical keyboard now.'
-                    : 'Pro tip: Hold the Spacebar in Zoom/Teams to temporarily unmute while speaking.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setIsUnmutedSim(!isUnmutedSim)}
-                className={`px-3 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition-all cursor-pointer ${
-                  isUnmutedSim
-                    ? 'bg-emerald-600 text-white border-emerald-700'
-                    : 'bg-white dark:bg-[#16191E] text-zinc-900 dark:text-zinc-100 border-zinc-300 dark:border-zinc-700'
-                }`}
-              >
-                {isUnmutedSim ? <Mic size={13} /> : <MicOff size={13} />}
-                <span>{isUnmutedSim ? 'Live Mic' : 'Test Unmute'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setEasterEggUnlocked(false)}
-                aria-label="Close easter egg"
-                className="p-1.5 rounded-lg text-blue-700 dark:text-blue-300 hover:bg-blue-200/60 dark:hover:bg-blue-500/20 transition-colors cursor-pointer"
-              >
-                <X size={15} />
-              </button>
-            </div>
-          </div>
-        )}
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {etiquette.map((item) => {
-            const Icon = item.icon;
-            const isChecked = !!checkedEtiquette[item.title];
-
-            return (
-              <article
-                key={item.title}
-                onClick={() => toggleEtiquette(item.title)}
-                className={`group p-6 rounded-2xl bg-white dark:bg-[#16191E] border transition-all duration-200 ease-out cursor-pointer hover:-translate-y-1 ${
-                  isChecked
-                    ? 'border-blue-600 dark:border-blue-400/70 shadow-[0_6px_20px_rgba(29,78,216,0.08)] dark:shadow-none'
-                    : 'border-zinc-300 dark:border-zinc-800 hover:border-blue-500 dark:hover:border-blue-500/50 shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  {item.isMicCard ? (
-                    <button
-                      type="button"
-                      onClick={handleMicEasterEgg}
-                      title="Microphone etiquette"
-                      className="p-1 -m-1 rounded-lg text-blue-700 dark:text-blue-400 transition-transform duration-150 hover:scale-115 active:scale-90 cursor-pointer"
-                    >
-                      <Icon size={20} aria-hidden="true" />
-                    </button>
-                  ) : (
-                    <Icon
-                      size={20}
-                      className="text-blue-700 dark:text-blue-400 transition-transform duration-200 group-hover:scale-110"
-                      aria-hidden="true"
-                    />
-                  )}
-
-                  <span
-                    className={`w-5 h-5 rounded-md border flex items-center justify-center transition-all duration-150 ${
-                      isChecked
-                        ? 'bg-blue-700 border-blue-700 text-white dark:bg-blue-500 dark:border-blue-500 dark:text-zinc-950 scale-105'
-                        : 'border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#1E2229]'
-                    }`}
-                  >
-                    {isChecked && <Check size={12} strokeWidth={2.5} aria-hidden="true" />}
-                  </span>
-                </div>
-
-                <h3 className="text-base font-medium text-zinc-950 dark:text-white mb-2">
-                  {item.title}
-                </h3>
-
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                  {item.description}
-                </p>
-              </article>
-            );
-          })}
         </div>
+        
+     
+
+        
       </section>
 
       {/* NON-VERBAL COMMUNICATION */}
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none">
           <div className="max-w-3xl mb-8">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
-              <Users size={15} aria-hidden="true" />
-              <span>Visual Cues</span>
-            </div>
+            
 
             <h2 className="text-2xl font-medium text-zinc-950 dark:text-white tracking-tight mb-3">
               The Importance of Non-Verbal Communication
             </h2>
 
             <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-              Communication is not limited to the words we speak.
-              Facial expressions, eye contact, posture, and body
-              language can influence how people understand a message.
-              Video conferencing makes some of these non-verbal cues
-              visible even when participants are working remotely.
+              Our body language and facial expressions say a lot when speaking to someone in person. As video conferencing has become much more common, it goes without saying that this can have an equal impact when being observed during a video call. By practicing the same non-verbal communication during a video conference, as you would in person, ensures that you don’t get the wrong message across.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-4">
-            <div className="p-5 rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 transition-transform duration-200 hover:-translate-y-0.5">
-              <Camera size={18} className="text-blue-700 dark:text-blue-400 mb-3" aria-hidden="true" />
-              <h3 className="font-medium text-zinc-950 dark:text-white text-sm mb-1.5">
-                Facial Expressions
-              </h3>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Help communicate reactions and emotions during discussions.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 transition-transform duration-200 hover:-translate-y-0.5">
-              <Users size={18} className="text-blue-700 dark:text-blue-400 mb-3" aria-hidden="true" />
-              <h3 className="font-medium text-zinc-950 dark:text-white text-sm mb-1.5">
-                Eye Contact
-              </h3>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Can help participants appear attentive and engaged.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800 transition-transform duration-200 hover:-translate-y-0.5">
-              <Handshake size={18} className="text-blue-700 dark:text-blue-400 mb-3" aria-hidden="true" />
-              <h3 className="font-medium text-zinc-950 dark:text-white text-sm mb-1.5">
-                Body Language
-              </h3>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Can communicate interest, attention, and professionalism.
-              </p>
-            </div>
-          </div>
+          
         </div>
       </section>
 
-      {/* SCREEN SHARING & COLLABORATION TOOLS */}
-      <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
-        <div className="mb-8">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
-            Collaboration tools
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-2">
-            Making Use of Meeting Features
-          </h2>
-          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
-            Modern conferencing platforms provide tools that make
-            remote collaboration easier and more productive.
-          </p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 gap-6">
-          <div className="p-6 rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#16191E] shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none hover:-translate-y-0.5 transition-transform duration-200">
-            <ScreenShare size={20} className="text-blue-700 dark:text-blue-400 mb-4" aria-hidden="true" />
-            <h3 className="text-lg font-medium text-zinc-950 dark:text-white mb-2">
-              Screen Sharing
-            </h3>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Allows participants to present documents, demonstrate
-              applications, and explain technical problems visually.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-[#16191E] shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none hover:-translate-y-0.5 transition-transform duration-200">
-            <FileText size={20} className="text-blue-700 dark:text-blue-400 mb-4" aria-hidden="true" />
-            <h3 className="text-lg font-medium text-zinc-950 dark:text-white mb-2">
-              Shared Documents
-            </h3>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Allow team members to review and work on documents
-              together during discussions.
-            </p>
-          </div>
-        </div>
-      </section>
+      
 
       {/* AFTER MEETING */}
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
@@ -672,9 +321,7 @@ export default function VideoCalls() {
             What Should You Do After a Meeting?
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
-            A meeting should not end when everyone leaves the call.
-            Following up ensures that decisions are remembered and
-            assigned tasks are completed.
+           Once a meeting has ended, it is good practice to follow up with the attendees on the results, decisions or topics discussed. Much like an email follow-up after a customer service call, you should confirm or affirm what was covered where applicable, while applying the appropriate communication strategies.
           </p>
         </div>
 
@@ -716,25 +363,15 @@ export default function VideoCalls() {
 
             <div className="lg:col-span-8 lg:border-l lg:border-zinc-300 dark:lg:border-zinc-800 lg:pl-8 space-y-4">
               <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                Our research from Microsoft explains how video conferencing
-                helps build professional relationships. Seeing facial
-                expressions and body language can make virtual communication
-                more personal and help participants connect with one another.
+              Microsoft’s research explains how video calls can help people build working relationships. When you can see someone’s facial expressions and body language, the conversation feels more personal, and it’s easier to connect with them.
               </p>
 
               <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                Research summarized by UC Berkeley also highlights how remote
-                work can change workplace communication. The study of Microsoft
-                employees found that remote work shifted communication patterns
-                towards more asynchronous messaging and reduced cross-team
-                interaction.
+               UC Berkeley also summarized a study of Microsoft employees that looked at how remote work changed the way people communicate. The study found that employees relied more on messages they could respond to later and interacted less with people outside their own teams.
               </p>
 
               <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                These findings show why intentional communication is important.
-                Scheduling regular meetings, sharing information, and creating
-                opportunities for collaboration can help remote teams stay
-                connected.
+               This is why remote teams need to make an effort to stay connected. Regular check-ins, sharing updates, and giving people from different teams chances to work together can all help.
               </p>
             </div>
           </div>

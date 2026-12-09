@@ -218,24 +218,13 @@ export default function Home() {
             </h1>
 
             <p className="text-lg text-zinc-800 dark:text-zinc-300 leading-relaxed mb-4 max-w-2xl">
-              Effective communication is an essential part of every modern
-              workplace. As businesses increasingly rely on digital tools and
-              remote collaboration, knowing how to communicate professionally
-              has become more important than ever.
-            </p>
+             Communication skills are a core component of everyday work environments. With the continuing growth of technology, businesses have started to rely heavily on digital tools as a means of primary communication. Due to this, the importance of professional communication has become one of the most important aspects of remote work.            </p>
 
             <p className="text-base text-zinc-700 dark:text-zinc-400 leading-relaxed mb-4 max-w-2xl">
-              This guide explores three important areas of workplace
-              communication: video conferencing, customer relationship
-              management, and professional emails.
+              This guide will walk you through three of the most important areas of workplace communication heavily used in remote-work settings: video calls, customer relationship management and professional emails. 
             </p>
 
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8 max-w-2xl">
-              Explore the topics below to learn practical communication
-              strategies, professional etiquette, and best practices for
-              working in a digital environment.
-            </p>
-
+           
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href="#workplace-modules"
@@ -664,11 +653,7 @@ export default function Home() {
 
           <div className="lg:col-span-7 lg:border-l lg:border-zinc-300 dark:lg:border-zinc-800 lg:pl-8">
             <p className="text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-              Clear communication helps teams work together, reduces
-              misunderstandings, and builds trust between employees, managers,
-              and customers. Whether you are attending a virtual meeting,
-              responding to a customer, or writing an email, the way you
-              communicate can make a significant difference in the workplace.
+          Being clear and respectful helps people work together, avoid misunderstandings, and build trust. That applies whether you’re in a virtual meeting, replying to a customer, or sending a quick email to your team. For example, ending a meeting by confirming who’s doing what and when It’s due helps everyone leave with the same understanding.
             </p>
           </div>
         </div>

@@ -73,27 +73,27 @@ export default function CRM() {
   const crmBenefits = [
     {
       icon: Database,
-      title: 'Centralized Customer Information',
+      title: 'Customer Information in One Place',
       description:
-        'CRM systems store customer details, interaction history, support requests, and other important information in one place.'
+        'Employees can find customer details, past conversations, and support requests in the same place, so they know what’s already been done.'
     },
     {
       icon: MessageSquare,
       title: 'Better Communication',
       description:
-        'Employees can review previous conversations and understand customer needs before responding to requests.'
+        'Before replying or following up, employees can see what the customer already shared. This saves the customer from having to explain the same thing again.'
     },
     {
       icon: Activity,
-      title: 'Improved Business Performance',
+      title: 'Smoother Day-to-Day Operations',
       description:
-        'Organizations can use customer information to identify problems, improve workflows, and make better decisions.'
+        'Businesses can use customer information to spot recurring issues and see where their process is slowing things down. That helps them decide what to improve first.'
     },
     {
       icon: UserCheck,
-      title: 'Customer Retention',
+      title: 'Keeping Customers Coming Back',
       description:
-        'Maintaining consistent communication and resolving problems helps organizations build long-term customer relationships.'
+        'Following up and making sure issues get resolved helps build trust. Over time, that gives customers a reason to keep  doing business with you. '
     }
   ];
 
@@ -296,10 +296,9 @@ export default function CRM() {
         </h1>
 
         <p className="text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-4xl">
-          Building strong customer relationships is an important part
-          of every business. Organizations need effective ways to
-          manage customer information, respond to requests, and
-          communicate service updates.
+          A Customer Relationship Management (CRM) system gives businesses one place to keep track of their customers and the people who might become customers. It helps employees document conversations, manage support requests, and follow up with customers over time.
+          <br/>What makes a CRM useful is that employees can see what’s already happened with a customer before reaching out or responding to a request. It also gives the business a better idea of where it can improve its service and what it can do to keep customers coming back.
+
         </p>
       </section>
 
@@ -362,9 +361,7 @@ export default function CRM() {
             Why Do Businesses Use CRM?
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
-            CRM systems provide several advantages that help businesses
-            manage their customer relationships and improve everyday
-            operations.
+           A CRM helps businesses stay on top of their customer relationships and makes it easier for employees to handle day-to-day tasks. It gives them one place to track conversations, follow up with potential customers and see which support requests still need attention. For example, if a different employee takes over a request, they can see what’s already been discussed and pick up where the last person left off. That makes it easier to give customers consistent service, even when several people are involved.
           </p>
         </div>
 
@@ -406,115 +403,11 @@ export default function CRM() {
             CRM in IT Service Management
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
-            CRM principles are useful in IT support because technicians
-            regularly communicate with employees and customers to
-            resolve technical problems.
+           CRM applies to It support because technicians work with employees and customers every day to solve technical issues. For example, if someone keeps having trouble signing in, checking their previous tickets can show what’s already been tried. Keeping the person updated along the way also helps the know what to expect.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* Customer Side */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.05)] dark:shadow-none">
-            <div className="flex items-center gap-3 pb-5 mb-5 border-b border-zinc-200 dark:border-zinc-800">
-              <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-500/15 border border-blue-300 dark:border-blue-400/30 flex items-center justify-center text-blue-700 dark:text-blue-400">
-                <Headphones size={18} aria-hidden="true" />
-              </div>
-
-              <h3 className="text-lg font-medium text-zinc-950 dark:text-white">
-                Customer Support
-              </h3>
-            </div>
-
-            <ul className="space-y-3.5 text-sm text-zinc-700 dark:text-zinc-300">
-              <li className="flex items-start gap-3">
-                <CheckCircle2
-                  size={16}
-                  className="text-blue-700 dark:text-blue-400 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>Receiving and understanding customer requests.</span>
-              </li>
-
-              <li className="flex items-start gap-3">
-                <CheckCircle2
-                  size={16}
-                  className="text-blue-700 dark:text-blue-400 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>Recording customer details and reported problems.</span>
-              </li>
-
-              <li className="flex items-start gap-3">
-                <CheckCircle2
-                  size={16}
-                  className="text-blue-700 dark:text-blue-400 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>Providing solutions and explaining next steps.</span>
-              </li>
-
-              <li className="flex items-start gap-3">
-                <CheckCircle2
-                  size={16}
-                  className="text-blue-700 dark:text-blue-400 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>Following up to confirm the issue is resolved.</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* IT Team Side */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.05)] dark:shadow-none">
-            <div className="flex items-center gap-3 pb-5 mb-5 border-b border-zinc-200 dark:border-zinc-800">
-              <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-500/15 border border-blue-300 dark:border-blue-400/30 flex items-center justify-center text-blue-700 dark:text-blue-400">
-                <Activity size={18} aria-hidden="true" />
-              </div>
-
-              <h3 className="text-lg font-medium text-zinc-950 dark:text-white">
-                IT Support Team
-              </h3>
-            </div>
-
-            <ul className="space-y-3.5 text-sm text-zinc-700 dark:text-zinc-300">
-              <li className="flex items-start gap-3">
-                <CheckCircle2
-                  size={16}
-                  className="text-blue-700 dark:text-blue-400 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>Reviewing reported technical problems.</span>
-              </li>
-
-              <li className="flex items-start gap-3">
-                <CheckCircle2
-                  size={16}
-                  className="text-blue-700 dark:text-blue-400 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>Checking previous support interactions.</span>
-              </li>
-
-              <li className="flex items-start gap-3">
-                <CheckCircle2
-                  size={16}
-                  className="text-blue-700 dark:text-blue-400 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>Tracking progress and communicating updates.</span>
-              </li>
-
-              <li className="flex items-start gap-3">
-                <CheckCircle2
-                  size={16}
-                  className="text-blue-700 dark:text-blue-400 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>Documenting resolutions for future reference.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+        
       </section>
 
       {/* COMMUNICATION PROCESS */}
@@ -527,31 +420,11 @@ export default function CRM() {
             How to Handle Customer Interactions
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
-            A structured communication process helps employees
-            understand customer needs and provide consistent support.
+            Start by listening to the customer and asking a few questions to make sure you understand the issue.  Then explain what you’ll do net and when they can expect an update. Following the same basic steps helps the team provide customers consistent support, even if someone else takes over the ticket.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
-          {communicationSteps.map((step) => (
-            <div
-              key={step.number}
-              className="group flex flex-col p-6 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 hover:border-blue-600 dark:hover:border-blue-500/60 shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none hover:-translate-y-1 transition-all duration-200 ease-out"
-            >
-              <span className="text-2xl font-normal tracking-tight text-blue-700 dark:text-blue-400 mb-4 transition-transform duration-200 group-hover:translate-x-0.5">
-                {step.number}
-              </span>
-
-              <h3 className="text-base font-medium text-zinc-950 dark:text-white mb-2">
-                {step.title}
-              </h3>
-
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                {step.description}
-              </p>
-            </div>
-          ))}
-        </div>
+        
       </section>
 
       {/* INCIDENT NOTIFICATIONS */}
@@ -564,10 +437,7 @@ export default function CRM() {
             Communicating During a Service Incident
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
-            When a business experiences a service interruption,
-            customers need clear and timely information. A good
-            notification explains what is happening, what the team
-            is doing, and when customers can expect another update.
+           When a service goes down, let customers know what’s affected, what the IT team is doing about it, and when they’ll hear back. For example, if customers can’t sign in, tell them the team is looking into it and give them a time for the next update. Send that update on time, even if the issue is still being worked on.
           </p>
         </div>
 
@@ -736,18 +606,11 @@ export default function CRM() {
 
             <div className="lg:col-span-8 lg:border-l lg:border-zinc-300 dark:lg:border-zinc-800 lg:pl-8 space-y-4">
               <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                Our research from IBM explains that CRM is more than simply
-                storing customer contact information. It is a way to document,
-                track, and manage relationships with existing and potential
-                customers.
+                IBM explains that CRM helps businesses keep track of their relationships with current and potential customers. It brings contact details, past conversations, and support history together so employees can see what’s already happened and what the customer needs next.
               </p>
 
               <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                One important takeaway is that having customer interactions,
-                support history, and relevant information organized together
-                helps employees understand customer needs and improve business
-                workflows. This can contribute to better customer experiences
-                and long-term business growth.
+               For example, if a customer calls back about an ongoing issue, the next employee can pick up where the last person left off. The customer doesn’t have to explain everything again, and the team can spend more time resolving the issue. Over time, that kind of consistency can help build stronger customer relationships and support business growth.
               </p>
 
               <div className="pt-2">

@@ -64,40 +64,40 @@ export default function Emails() {
       partKey: 'subject',
       title: 'Meaningful Subject Line',
       description:
-        'Use a short and descriptive subject that tells the recipient what the email is about.',
-      example: 'Printer Maintenance Request – Office 204'
+        'People receive an average of 100 emails per day. Don’t let you email be lost due to a vague subject line. Or worse, ignored because they don’t think it’s urgent.',
+  
     },
     {
       number: '02',
       partKey: 'greeting',
-      title: 'Professional Greeting',
+      title: 'Professional introduction',
       description:
-        'Start with a respectful greeting. Use the recipient’s name when you know it.',
-      example: 'Hello John,'
+        'Give a good first impression and be respectful by using the recipients title.',
+     
     },
     {
       number: '03',
       partKey: 'intro',
       title: 'Introduction',
       description:
-        'Begin with a short and polite opening before explaining the purpose of your message.',
-      example: 'I hope you are doing well. I am contacting you regarding...'
+        'Don’t jump straight into the message, this helps avoid it feeling like a demand.Be professional and use etiquette: You are asking them for a favour, don’t give them a reason to reject your request.',
+    
     },
     {
       number: '04',
       partKey: 'body',
-      title: 'Main Message',
+      title: 'Keep it concise',
       description:
-        'Explain your request or information clearly. Keep paragraphs short and avoid unnecessary details.',
-      example: 'The printer in Office 204 is currently not responding to print requests.'
+        'Don’t waste your reader’s time.',
+    
     },
     {
       number: '05',
       partKey: 'closing',
-      title: 'Closing and Next Steps',
+      title: '	Closing statement',
       description:
-        'End politely and make it clear if you need the recipient to take any action.',
-      example: 'Please let me know when this issue can be investigated.'
+        'Concisely restate your statement to confirm what information it is you need or are providing.',
+     
     },
     {
       number: '06',
@@ -105,7 +105,7 @@ export default function Emails() {
       title: 'Professional Signature',
       description:
         'Include your name and relevant contact or professional information.',
-      example: 'Best regards,\nYour Name\nIT Support'
+    
     }
   ];
 
@@ -182,10 +182,7 @@ export default function Emails() {
         </h1>
 
         <p className="text-lg text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-4xl">
-          Emails remain an important part of workplace communication.
-          Whether contacting management, communicating with colleagues,
-          or assisting customers, writing clear and professional emails
-          helps prevent misunderstandings and saves time.
+         Emails, One of the most common forms of communication. It’s crazy that emails are still so common after being around for over half a decade! They have seen the rise of the CD and the fall of the Blue-Ray. Despite being so old, emails show no signs of being replaced any time soon. Yet so many people still don’t know how to properly use them.
         </p>
       </section>
 
@@ -199,24 +196,34 @@ export default function Emails() {
                 <span>Core Overview</span>
               </div>
               <h2 className="text-2xl font-medium text-zinc-950 dark:text-white tracking-tight">
-                Why Are Professional Emails Important?
+                Think before you write
               </h2>
             </div>
 
             <div className="lg:col-span-8 lg:border-l lg:border-zinc-300 dark:lg:border-zinc-800 lg:pl-8 space-y-4">
-              <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                Professional emails provide a written record of workplace
-                communication. They allow employees to share information,
-                request assistance, communicate updates and contact people
-                across different departments or organizations.
-              </p>
 
-              <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                A poorly written email can create confusion or give the
-                wrong impression. A well-structured email makes the purpose
-                clear and helps the recipient understand what is expected.
-              </p>
-            </div>
+                <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                  Now that you decided to use a web page, you jump right into writing. Already you’ve made you’re first mistake. Everyone wants to get started as fast as possible, but it’s important to stop to think about your message before you start. Reflecting on your message helps you plan out what needs to be in the email and how it should be structured. PACT is a framework that helps with this planning phase. PACT stands for Purpose, Audience, Context and Tone.
+                </p>
+
+                <ul className="list-disc pl-6 text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed space-y-3">
+                  <li>
+                    <strong>Purpose:</strong> Why am I writing this email? What am I hoping to achieve?
+                  </li>
+                  <li>
+                    <strong>Audience:</strong> Who am I writing to? What information do they need to know?
+                  </li>
+                  <li>
+                    <strong>Context:</strong> What is the scenario around this Email? What caused me to write this email?
+                  </li>
+                  
+                    
+                </ul>
+                <br/>
+                <strong>Tone:</strong> How formal do I need to be? How should this email sound? Serious, Friendly?
+                
+
+              </div>
           </div>
         </div>
       </section>
@@ -228,7 +235,7 @@ export default function Emails() {
             Step-by-step guide
           </p>
           <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-3">
-            Structure of a Professional Email
+            Tips on how to write a professional email
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
             A professional email should follow a logical structure.
@@ -274,14 +281,7 @@ export default function Emails() {
                   {item.description}
                 </p>
 
-                <div className="mt-auto p-3.5 rounded-xl bg-zinc-100/80 dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-800">
-                  <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 mb-1">
-                    Example
-                  </p>
-                  <p className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 whitespace-pre-line leading-relaxed">
-                    {item.example}
-                  </p>
-                </div>
+                
               </article>
             );
           })}
@@ -424,7 +424,7 @@ export default function Emails() {
                   <div className="space-y-4 text-sm">
                     <div className="flex gap-3">
                       <span className="text-zinc-500 w-16 shrink-0">To:</span>
-                      <span className="text-zinc-800 dark:text-zinc-200">IT Support Team</span>
+                      <span className="text-zinc-800 dark:text-zinc-200">IT Support</span>
                     </div>
                     <div className="flex gap-3">
                       <span className="text-zinc-500 w-16 shrink-0">Subject:</span>
@@ -434,7 +434,12 @@ export default function Emails() {
                     </div>
                     <div className="border-t border-zinc-300 dark:border-zinc-800 pt-6 mt-4 text-zinc-700 dark:text-zinc-300 leading-relaxed">
                       <p>
-                        hey the printer isnt working again pls fix asap i need to print my stuff thanks
+                        Guys,
+
+                        The printers aren’t working again. Can you please fix it already!
+                        <br/>
+                        Asher
+
                       </p>
                     </div>
                   </div>
@@ -447,7 +452,7 @@ export default function Emails() {
                         To:
                       </span>
                       <span className="text-zinc-900 dark:text-zinc-200">
-                        IT Support Team
+                        IT Support 
                       </span>
                     </div>
 
@@ -456,42 +461,40 @@ export default function Emails() {
                         Subject:
                       </span>
                       <span className="font-medium text-zinc-950 dark:text-white">
-                        Printer Maintenance Request – Office 204
+                        Pinter Low on Ink in room W308
                       </span>
                     </div>
 
                     <div className="border-t border-zinc-300 dark:border-zinc-800 pt-6 mt-4">
                       <div className="space-y-4 text-zinc-800 dark:text-zinc-300 leading-relaxed">
                         <p className={getPartHighlightClass('greeting')}>
-                          Hello IT Support Team,
+                          Hello Tech Support Team,
                         </p>
 
                         <p className={getPartHighlightClass('intro')}>
-                          I hope you are doing well. I am contacting you
-                          regarding an issue with the printer located in
-                          Office 204.
+                          I hope this email finds your team well. I’m Asher from the Customer Support department in room W308. I want to inform you that we’ve recently been having problems with our printer.
+
+
                         </p>
 
                         <p className={getPartHighlightClass('body')}>
-                          The printer is currently not responding to print
-                          requests. I have already checked the connection,
-                          but the issue is still occurring.
+                          The printer in room W308 isn’t completing our recent print jobs. It says that it is running low on ink, and my colleagues have said that their last print jobs have come out discoloured.
+
+
                         </p>
 
                         <p className={getPartHighlightClass('closing')}>
-                          Could someone please investigate this issue when
-                          available? Please let me know if you require any
-                          additional information.
+                          Could you please send over a technician to take a look when it is convenient. It isn’t urgent, as we don’t often print documents in our department and were able to temporarily use another printer.
                         </p>
 
-                        <p>Thank you for your assistance.</p>
+                        <p>Thanks for your time.</p>
 
                         <p className={getPartHighlightClass('signature')}>
-                          Best regards,
+                          From,
                           <br />
-                          Employee Name
+                          Asher Penner
                           <br />
-                          Office 204
+                          Room W308
                         </p>
                       </div>
                     </div>
@@ -674,89 +677,7 @@ export default function Emails() {
         </div>
       </section>
 
-      {/* EMAIL BEST PRACTICES */}
-      <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
-        <div className="mb-8">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
-            Writing Habits
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em]">
-            Best Practices for Effective Emails
-          </h2>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
-          {tips.map((tip) => (
-            <div
-              key={tip.title}
-              className="group flex flex-col p-6 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 hover:border-blue-600 dark:hover:border-blue-500/60 shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none hover:-translate-y-1 transition-all duration-200 ease-out"
-            >
-              <span className="text-2xl font-normal tracking-tight text-blue-700 dark:text-blue-400 mb-4 transition-transform duration-200 group-hover:translate-x-0.5">
-                {tip.number}
-              </span>
-
-              <h3 className="text-base font-medium text-zinc-950 dark:text-white mb-2">
-                {tip.title}
-              </h3>
-
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                {tip.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* RESEARCH INSIGHT */}
-      <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
-        <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none">
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-4">
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-400 mb-3">
-                <Search size={15} aria-hidden="true" />
-                <span>Evidence &amp; Findings</span>
-              </div>
-              <h2 className="text-2xl font-medium text-zinc-950 dark:text-white tracking-tight">
-                What Does Our Research Tell Us?
-              </h2>
-            </div>
-
-            <div className="lg:col-span-8 lg:border-l lg:border-zinc-300 dark:lg:border-zinc-800 lg:pl-8 space-y-4">
-              <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                Our research from LinkedIn News highlights several important
-                principles of professional email writing. These include using
-                meaningful subject lines, professional greetings, concise
-                messages, respectful language, appropriate closings and
-                proofreading before sending.
-              </p>
-
-              <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                One important takeaway is that small details can influence
-                how a reader understands and perceives a message. Taking a
-                moment to organize and review an email can help prevent
-                misunderstandings and improve workplace communication.
-              </p>
-
-              <div className="pt-2">
-                <a
-                  href="https://www.linkedin.com/pulse/how-write-professional-email-get-ahead-by-linkedin-news"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
-                >
-                  <span>Read the LinkedIn Research</span>
-                  <ArrowUpRight
-                    size={15}
-                    className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+     
       {/* REFERENCES */}
       <section className="mb-12">
         <h2 className="text-xl sm:text-2xl font-medium text-zinc-950 dark:text-white tracking-tight mb-6">
