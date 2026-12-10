@@ -17,11 +17,11 @@ export default function Navbar({ isDark, setIsDark }) {
     },
     '/video-calls': {
       logoBox:
-        'bg-blue-50/70 dark:bg-blue-500/10 border-blue-200/80 dark:border-blue-400/25 group-hover:border-blue-700 dark:group-hover:border-blue-400 text-blue-700 dark:text-blue-400',
-      brandPrimary: 'text-blue-950 dark:text-blue-100',
-      logoAccent: 'text-blue-700 dark:text-blue-400',
-      ring: 'focus-visible:ring-blue-700',
-      navBorder: 'border-zinc-300 dark:border-zinc-800'
+        'bg-rose-50/80 dark:bg-rose-500/10 border-rose-200/80 dark:border-rose-400/25 group-hover:border-rose-600 dark:group-hover:border-rose-400 text-rose-600 dark:text-rose-400',
+      brandPrimary: 'text-rose-950 dark:text-rose-100',
+      logoAccent: 'text-rose-600 dark:text-rose-400',
+      ring: 'focus-visible:ring-rose-600',
+      navBorder: 'border-rose-200/80 dark:border-rose-500/20'
     },
     '/crm': {
       logoBox:
@@ -53,10 +53,10 @@ export default function Navbar({ isDark, setIsDark }) {
     {
       path: '/video-calls',
       label: 'Video Calls',
-      underline: 'bg-blue-700 dark:bg-blue-400',
+      underline: 'bg-rose-600 dark:bg-rose-400',
       mobileActive:
-        'bg-zinc-100 dark:bg-zinc-800 text-blue-700 dark:text-blue-400 border-l-2 border-blue-700 dark:border-blue-400',
-      ring: 'focus-visible:ring-blue-700'
+        'bg-rose-50/70 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border-l-2 border-rose-600 dark:border-rose-400',
+      ring: 'focus-visible:ring-rose-600'
     },
     {
       path: '/crm',
@@ -76,7 +76,6 @@ export default function Navbar({ isDark, setIsDark }) {
     }
   ];
 
-  // Normalize trailing slash (except '/') so '/crm/' still matches '/crm'
   const normalizedPath =
     pathname.length > 1 && pathname.endsWith('/')
       ? pathname.slice(0, -1)

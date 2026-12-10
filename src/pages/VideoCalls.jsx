@@ -145,14 +145,14 @@ export default function VideoCalls() {
 
       {/* PAGE HEADER */}
       <section className="pt-8 pb-12 border-b border-zinc-300 dark:border-zinc-800 mb-16">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-blue-500/10 border border-zinc-300 dark:border-blue-400/25 text-blue-700 dark:text-blue-300 text-xs font-medium shadow-2xs dark:shadow-none mb-6">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-rose-500/10 border border-zinc-300 dark:border-rose-400/25 text-rose-600 dark:text-rose-300 text-xs font-medium shadow-2xs dark:shadow-none mb-6">
           <Video size={14} aria-hidden="true" />
           <span>Module 01 · Remote Collaboration &amp; Communication</span>
         </div>
 
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium text-zinc-950 dark:text-white tracking-[-0.03em] leading-[1.08] mb-6">
           Professional{' '}
-          <span className="text-blue-700 dark:text-blue-400 font-normal">
+          <span className="text-rose-600 dark:text-rose-400 font-normal">
             Video Calls
           </span>
         </h1>
@@ -167,7 +167,7 @@ export default function VideoCalls() {
         <div className="rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none p-6 sm:p-8">
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-400 mb-3">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-rose-600 dark:text-rose-400 mb-3">
                 <Handshake size={16} aria-hidden="true" />
                 <span>Core Overview</span>
               </div>
@@ -192,7 +192,7 @@ export default function VideoCalls() {
                   href="https://www.microsoft.com/en-us/microsoft-365/business-insights-ideas/resources/how-video-conferencing-helps-build-better-relationships"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
+                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 transition-colors"
                 >
                   <span>Learn more from Microsoft</span>
                   <ArrowUpRight
@@ -210,7 +210,7 @@ export default function VideoCalls() {
       {/* MEETING SCHEDULING */}
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="mb-8">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-rose-600 dark:text-rose-400 mb-2">
             Before the meeting
           </p>
           <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-3">
@@ -227,9 +227,9 @@ export default function VideoCalls() {
           {meetingSteps.map((step) => (
             <div
               key={step.number}
-              className="group flex flex-col p-6 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 hover:border-blue-600 dark:hover:border-blue-500/60 shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none hover:-translate-y-1 transition-all duration-200 ease-out"
+              className="group flex flex-col p-6 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 hover:border-rose-500/70 dark:hover:border-rose-400/45 shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none hover:-translate-y-1 transition-all duration-200 ease-out"
             >
-              <span className="text-2xl font-normal tracking-tight text-blue-700 dark:text-blue-400 mb-4 transition-transform duration-200 group-hover:translate-x-0.5">
+              <span className="text-2xl font-normal tracking-tight text-rose-600 dark:text-rose-400 mb-4 transition-transform duration-200 group-hover:translate-x-0.5">
                 {step.number}
               </span>
 
@@ -250,7 +250,7 @@ export default function VideoCalls() {
         <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none">
         
         <div className="mb-8">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-rose-600 dark:text-rose-400 mb-2">
             Meeting organization
           </p>
           <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-3">
@@ -270,7 +270,7 @@ export default function VideoCalls() {
         <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none">
          
         <div className="mb-8">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-rose-600 dark:text-rose-400 mb-2">
             During the meeting
           </p>
           <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-3">
@@ -314,7 +314,7 @@ export default function VideoCalls() {
       {/* AFTER MEETING */}
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="mb-8">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-rose-600 dark:text-rose-400 mb-2">
             After the meeting
           </p>
           <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-2">
@@ -334,7 +334,7 @@ export default function VideoCalls() {
                 key={step.title}
                 className="p-6 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none hover:-translate-y-0.5 transition-transform duration-200"
               >
-                <Icon size={20} className="text-blue-700 dark:text-blue-400 mb-4" aria-hidden="true" />
+                <Icon size={20} className="text-rose-600 dark:text-rose-400 mb-4" aria-hidden="true" />
                 <h3 className="text-base font-medium text-zinc-950 dark:text-white mb-2">
                   {step.title}
                 </h3>
@@ -352,7 +352,7 @@ export default function VideoCalls() {
         <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none">
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-400 mb-3">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-rose-600 dark:text-rose-400 mb-3">
                 <Search size={15} aria-hidden="true" />
                 <span>Evidence &amp; Findings</span>
               </div>
@@ -398,7 +398,7 @@ export default function VideoCalls() {
               href="https://www.microsoft.com/en-us/microsoft-365/business-insights-ideas/resources/how-video-conferencing-helps-build-better-relationships"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+              className="group inline-flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300"
             >
               <span>Microsoft Research</span>
               <ArrowUpRight
@@ -422,7 +422,7 @@ export default function VideoCalls() {
               href="https://greatergood.berkeley.edu/article/item/how_remote_work_affects_our_communication_and_collaboration"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+              className="group inline-flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300"
             >
               <span>UC Berkeley Research</span>
               <ArrowUpRight
@@ -446,7 +446,7 @@ export default function VideoCalls() {
               href="https://online.hbs.edu/blog/post/managing-remote-employees"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+              className="group inline-flex items-center gap-1 text-sm font-medium text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300"
             >
               <span>Harvard Business School Online</span>
               <ArrowUpRight

@@ -76,14 +76,14 @@ export default function Home() {
       ],
       button: 'Explore Video Calls',
       theme: {
-        card: 'bg-white dark:bg-[#16191E] border-zinc-300 dark:border-zinc-800 hover:border-blue-600/70 dark:hover:border-blue-500/50',
-        number: 'group-hover:text-blue-700 dark:group-hover:text-blue-400',
-        iconBox: 'bg-blue-50/80 text-blue-700 border-blue-200 dark:bg-blue-500/10 dark:text-blue-300 dark:border-blue-400/20',
-        tag: 'text-blue-700 dark:text-blue-400',
+        card: 'bg-white dark:bg-[#16191E] border-zinc-300 dark:border-zinc-800 hover:border-rose-500/70 dark:hover:border-rose-400/45',
+        number: 'group-hover:text-rose-600 dark:group-hover:text-rose-400',
+        iconBox: 'bg-rose-50/80 text-rose-600 border-rose-200/80 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-400/20',
+        tag: 'text-rose-600 dark:text-rose-400',
         divider: 'border-zinc-200 dark:border-zinc-800',
-        check: 'text-blue-700 dark:text-blue-400',
+        check: 'text-rose-600 dark:text-rose-400',
         button:
-          'border-zinc-300 group-hover:border-blue-700 dark:border-zinc-700 dark:group-hover:border-blue-500 bg-zinc-100 hover:bg-blue-700 group-hover:bg-blue-700 dark:bg-[#1E2229] dark:hover:bg-blue-500 dark:group-hover:bg-blue-500 text-zinc-900 hover:text-white group-hover:text-white dark:text-zinc-100 dark:hover:text-zinc-950 dark:group-hover:text-zinc-950 focus-visible:ring-blue-700'
+          'border-zinc-300 group-hover:border-rose-600 dark:border-zinc-700 dark:group-hover:border-rose-400 bg-zinc-100 hover:bg-rose-600 group-hover:bg-rose-600 dark:bg-[#1E2229] dark:hover:bg-rose-400 dark:group-hover:bg-rose-400 text-zinc-900 hover:text-white group-hover:text-white dark:text-zinc-100 dark:hover:text-zinc-950 dark:group-hover:text-zinc-950 focus-visible:ring-rose-600'
       }
     },
     {

@@ -15,12 +15,12 @@ export default function Footer() {
         'hover:border-blue-700/40 dark:hover:border-blue-400/40 hover:text-blue-700 dark:hover:text-blue-400 focus-visible:ring-blue-700'
     },
     '/video-calls': {
-      footerBorder: 'border-stone-900/10 dark:border-white/10',
-      globe: 'text-blue-700 dark:text-blue-400',
-      brandPrimary: 'text-blue-950 dark:text-blue-100',
-      brandAccent: 'text-blue-700 dark:text-blue-400',
+      footerBorder: 'border-rose-200/80 dark:border-rose-500/20',
+      globe: 'text-rose-600 dark:text-rose-400',
+      brandPrimary: 'text-rose-950 dark:text-rose-100',
+      brandAccent: 'text-rose-600 dark:text-rose-400',
       mailBtn:
-        'hover:border-blue-700/40 dark:hover:border-blue-400/40 hover:text-blue-700 dark:hover:text-blue-400 focus-visible:ring-blue-700'
+        'hover:border-rose-600/40 dark:hover:border-rose-400/40 hover:text-rose-600 dark:hover:text-rose-400 focus-visible:ring-rose-600'
     },
     '/crm': {
       footerBorder: 'border-amber-200/80 dark:border-amber-500/20',
