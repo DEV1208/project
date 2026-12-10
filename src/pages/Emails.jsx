@@ -216,11 +216,12 @@ export default function Emails() {
                   <li>
                     <strong>Context:</strong> What is the scenario around this Email? What caused me to write this email?
                   </li>
-                  
-                    
+                  <li
+>                    <strong>Tone:</strong> How should I sound in this email? What is the appropriate level of formality?
+                  </li>                    
                 </ul>
                 <br/>
-                <strong>Tone:</strong> How formal do I need to be? How should this email sound? Serious, Friendly?
+                
                 
 
               </div>
