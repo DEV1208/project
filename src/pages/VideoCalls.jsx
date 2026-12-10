@@ -477,7 +477,7 @@ export default function VideoCalls() {
         <button
           type="button"
           onClick={() => navigate('/crm')}
-          className="group inline-flex items-center gap-2 px-5 py-2.5 bg-blue-700 hover:bg-blue-800 dark:bg-blue-500 dark:hover:bg-blue-400 active:scale-[0.98] text-white dark:text-zinc-950 font-medium rounded-lg border border-blue-800 dark:border-blue-400 shadow-sm text-sm transition-all duration-150 ease-out cursor-pointer"
+          className="group inline-flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-700 dark:bg-amber-400 dark:hover:bg-amber-300 active:scale-[0.98] text-white dark:text-zinc-950 font-medium rounded-lg border border-amber-700 dark:border-amber-300 shadow-sm text-sm transition-all duration-150 ease-out cursor-pointer"
         >
           <span>Next: CRM</span>
           <ArrowRight

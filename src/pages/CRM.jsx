@@ -44,7 +44,7 @@ export default function CRM() {
     {
       stress: 25,
       mood: 'Reassured',
-      barColor: 'bg-blue-700 dark:bg-blue-400',
+      barColor: 'bg-amber-600 dark:bg-amber-400',
       customerText: '“That makes total sense. Let me know once the reset goes through.”',
       actionLabel: 'Step 3: Confirm Resolution & Log in CRM'
     },
@@ -201,7 +201,7 @@ export default function CRM() {
       {/* PAGE HEADER */}
       <section className="pt-8 pb-12 border-b border-zinc-300 dark:border-zinc-800 mb-16">
         <div className="flex flex-wrap items-center gap-3 mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-blue-500/10 border border-zinc-300 dark:border-blue-400/25 text-blue-700 dark:text-blue-300 text-xs font-medium shadow-2xs dark:shadow-none">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-amber-500/10 border border-zinc-300 dark:border-amber-400/25 text-amber-700 dark:text-amber-300 text-xs font-medium shadow-2xs dark:shadow-none">
             <Users size={14} aria-hidden="true" />
             <span>Module 02 · Customer Experience &amp; IT Service Management</span>
           </div>
@@ -209,7 +209,7 @@ export default function CRM() {
           <button
             type="button"
             onClick={() => setSimOpen((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 hover:bg-blue-100 dark:bg-blue-500/15 dark:hover:bg-blue-500/25 border border-blue-300 dark:border-blue-400/30 text-blue-700 dark:text-blue-300 text-xs font-medium transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50/80 hover:bg-amber-100/80 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 border border-amber-200/80 dark:border-amber-400/30 text-amber-700 dark:text-amber-300 text-xs font-medium transition-colors cursor-pointer"
           >
             <Sparkles size={13} aria-hidden="true" />
             <span>{simOpen ? 'Hide Ticket Mini-Game' : 'Try Ticket De-escalation'}</span>
@@ -218,9 +218,9 @@ export default function CRM() {
 
         {/* Interactive Easter Egg: Customer Ticket Calm-Down Mini-Simulator */}
         {simOpen && (
-          <div className="animate-crm-in max-w-2xl mb-8 rounded-2xl bg-white dark:bg-[#16191E] border border-blue-500/60 dark:border-blue-400/40 shadow-[0_8px_24px_rgba(29,78,216,0.1)] dark:shadow-none p-5">
+          <div className="animate-crm-in max-w-2xl mb-8 rounded-2xl bg-white dark:bg-[#16191E] border border-amber-500/60 dark:border-amber-400/40 shadow-[0_8px_24px_rgba(217,119,6,0.1)] dark:shadow-none p-5">
             <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-zinc-200 dark:border-zinc-800">
-              <div className="flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-400">
+              <div className="flex items-center gap-2 text-xs font-medium text-amber-700 dark:text-amber-400">
                 <Headphones size={14} aria-hidden="true" />
                 <span>Live Support Mini-Game · Calm the Customer Ticket</span>
               </div>
@@ -264,7 +264,7 @@ export default function CRM() {
                 <button
                   type="button"
                   onClick={() => setSimStage((prev) => prev + 1)}
-                  className="px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 dark:bg-blue-500 dark:hover:bg-blue-400 text-white dark:text-zinc-950 text-xs font-medium transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-400 dark:hover:bg-amber-300 text-white dark:text-zinc-950 text-xs font-medium transition-colors cursor-pointer"
                 >
                   {currentSim.actionLabel}
                 </button>
@@ -290,7 +290,7 @@ export default function CRM() {
 
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium text-zinc-950 dark:text-white tracking-[-0.03em] leading-[1.08] mb-6">
           Customer Relationship{' '}
-          <span className="text-blue-700 dark:text-blue-400 font-normal">
+          <span className="text-amber-600 dark:text-amber-400 font-normal">
             Management
           </span>
         </h1>
@@ -307,7 +307,7 @@ export default function CRM() {
         <div className="rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none p-6 sm:p-8">
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-400 mb-3">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-amber-700 dark:text-amber-400 mb-3">
                 <Database size={16} aria-hidden="true" />
                 <span>Core Overview</span>
               </div>
@@ -336,7 +336,7 @@ export default function CRM() {
                   href="https://www.ibm.com/think/topics/crm"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
+                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-amber-700 hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300 transition-colors"
                 >
                   <span>Learn more from IBM</span>
                   <ArrowUpRight
@@ -354,7 +354,7 @@ export default function CRM() {
       {/* CRM BENEFITS */}
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="mb-8">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-amber-700 dark:text-amber-400 mb-2">
             Understanding CRM
           </p>
           <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-3">
@@ -372,11 +372,11 @@ export default function CRM() {
             return (
               <article
                 key={benefit.title}
-                className="group p-6 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 hover:border-blue-600 dark:hover:border-blue-500/60 shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none hover:-translate-y-1 transition-all duration-200 ease-out"
+                className="group p-6 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 hover:border-amber-500/70 dark:hover:border-amber-400/45 shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none hover:-translate-y-1 transition-all duration-200 ease-out"
               >
                 <Icon
                   size={20}
-                  className="text-blue-700 dark:text-blue-400 mb-4 transition-transform duration-200 group-hover:scale-110"
+                  className="text-amber-600 dark:text-amber-400 mb-4 transition-transform duration-200 group-hover:scale-110"
                   aria-hidden="true"
                 />
 
@@ -396,7 +396,7 @@ export default function CRM() {
       {/* CRM IN IT SUPPORT */}
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="mb-8">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-amber-700 dark:text-amber-400 mb-2">
             Practical application
           </p>
           <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-3">
@@ -413,7 +413,7 @@ export default function CRM() {
       {/* COMMUNICATION PROCESS */}
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="mb-8">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-amber-700 dark:text-amber-400 mb-2">
             Communication strategy
           </p>
           <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-3">
@@ -430,7 +430,7 @@ export default function CRM() {
       {/* INCIDENT NOTIFICATIONS */}
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="mb-8">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-amber-700 dark:text-amber-400 mb-2">
             Real-world IT scenario
           </p>
           <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-3">
@@ -449,7 +449,7 @@ export default function CRM() {
               onClick={() => setActiveIncidentIndex(idx)}
               className={`px-3.5 py-2 rounded-lg text-xs font-medium border transition-all duration-150 ease-out cursor-pointer ${
                 activeIncidentIndex === idx
-                  ? 'bg-blue-700 text-white border-blue-800 dark:bg-blue-500 dark:text-zinc-950 dark:border-blue-400'
+                  ? 'bg-amber-600 text-white border-amber-700 dark:bg-amber-400 dark:text-zinc-950 dark:border-amber-300'
                   : 'bg-white dark:bg-[#16191E] text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-700'
               }`}
             >
@@ -507,7 +507,7 @@ export default function CRM() {
       {/* DO'S AND DON'TS */}
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="mb-8">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-amber-700 dark:text-amber-400 mb-2">
             Best Practices
           </p>
           <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em]">
@@ -595,7 +595,7 @@ export default function CRM() {
         <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none">
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-400 mb-3">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-amber-700 dark:text-amber-400 mb-3">
                 <Search size={15} aria-hidden="true" />
                 <span>Evidence &amp; Findings</span>
               </div>
@@ -618,7 +618,7 @@ export default function CRM() {
                   href="https://www.ibm.com/think/topics/crm"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
+                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-amber-700 hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300 transition-colors"
                 >
                   <span>Read the IBM Research</span>
                   <ArrowUpRight
@@ -652,7 +652,7 @@ export default function CRM() {
             href="https://www.ibm.com/think/topics/crm"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 break-all"
+            className="group inline-flex items-center gap-1 text-sm font-medium text-amber-700 hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300 break-all"
           >
             <span>https://www.ibm.com/think/topics/crm</span>
             <ArrowUpRight
@@ -682,7 +682,7 @@ export default function CRM() {
         <button
           type="button"
           onClick={() => navigate('/emails')}
-          className="group inline-flex items-center gap-2 px-5 py-2.5 bg-blue-700 hover:bg-blue-800 dark:bg-blue-500 dark:hover:bg-blue-400 active:scale-[0.98] text-white dark:text-zinc-950 font-medium rounded-lg border border-blue-800 dark:border-blue-400 shadow-sm text-sm transition-all duration-150 ease-out cursor-pointer"
+          className="group inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-400 dark:hover:bg-emerald-300 active:scale-[0.98] text-white dark:text-zinc-950 font-medium rounded-lg border border-emerald-800 dark:border-emerald-300 shadow-sm text-sm transition-all duration-150 ease-out cursor-pointer"
         >
           <span>Next: Emails</span>
           <ArrowRight

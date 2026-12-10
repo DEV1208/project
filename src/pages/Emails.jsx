@@ -144,7 +144,7 @@ export default function Emails() {
 
   const getPartHighlightClass = (key) =>
     highlightedPart === key
-      ? 'bg-blue-50 dark:bg-blue-500/15 ring-1 ring-blue-600/50 dark:ring-blue-400/50 rounded-lg px-2.5 py-1.5 -mx-2.5 transition-all duration-200'
+      ? 'bg-emerald-50/80 dark:bg-emerald-500/15 ring-1 ring-emerald-600/50 dark:ring-emerald-400/50 rounded-lg px-2.5 py-1.5 -mx-2.5 transition-all duration-200'
       : 'transition-all duration-200';
 
   const isWindowExpanded = emailWindowState === 'expanded';
@@ -169,14 +169,14 @@ export default function Emails() {
 
       {/* PAGE HEADER */}
       <section className="pt-8 pb-12 border-b border-zinc-300 dark:border-zinc-800 mb-16">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-blue-500/10 border border-zinc-300 dark:border-blue-400/25 text-blue-700 dark:text-blue-300 text-xs font-medium shadow-2xs dark:shadow-none mb-6">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-emerald-500/10 border border-zinc-300 dark:border-emerald-400/25 text-emerald-700 dark:text-emerald-300 text-xs font-medium shadow-2xs dark:shadow-none mb-6">
           <Mail size={14} aria-hidden="true" />
           <span>Module 03 · Professional Communication</span>
         </div>
 
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium text-zinc-950 dark:text-white tracking-[-0.03em] leading-[1.08] mb-6">
           Writing{' '}
-          <span className="text-blue-700 dark:text-blue-400 font-normal">
+          <span className="text-emerald-700 dark:text-emerald-400 font-normal">
             Professional Emails
           </span>
         </h1>
@@ -191,7 +191,7 @@ export default function Emails() {
         <div className="rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_3px_12px_rgba(9,9,11,0.06)] dark:shadow-none p-6 sm:p-8">
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-4">
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-400 mb-3">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-400 mb-3">
                 <MessageSquare size={16} aria-hidden="true" />
                 <span>Core Overview</span>
               </div>
@@ -232,7 +232,7 @@ export default function Emails() {
       {/* EMAIL STRUCTURE */}
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="mb-8">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400 mb-2">
             Step-by-step guide
           </p>
           <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-3">
@@ -261,12 +261,12 @@ export default function Emails() {
                 }
                 className={`group flex flex-col p-6 rounded-2xl bg-white dark:bg-[#16191E] border transition-all duration-200 ease-out cursor-pointer hover:-translate-y-1 ${
                   isSelected
-                    ? 'border-blue-600 dark:border-blue-400 shadow-[0_8px_24px_rgba(29,78,216,0.08)] dark:shadow-none'
-                    : 'border-zinc-300 dark:border-zinc-800 hover:border-blue-600 dark:hover:border-blue-500/60 shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none'
+                    ? 'border-emerald-600 dark:border-emerald-400 shadow-[0_8px_24px_rgba(4,120,87,0.08)] dark:shadow-none'
+                    : 'border-zinc-300 dark:border-zinc-800 hover:border-emerald-600/70 dark:hover:border-emerald-400/45 shadow-[0_2px_8px_rgba(9,9,11,0.04)] dark:shadow-none'
                 }`}
               >
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-2xl font-normal tracking-tight text-blue-700 dark:text-blue-400 transition-transform duration-200 group-hover:translate-x-0.5">
+                  <span className="text-2xl font-normal tracking-tight text-emerald-700 dark:text-emerald-400 transition-transform duration-200 group-hover:translate-x-0.5">
                     {item.number}
                   </span>
                   <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
@@ -293,7 +293,7 @@ export default function Emails() {
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+            <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400 mb-2">
               Workplace scenario
             </p>
             <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em] mb-3">
@@ -311,7 +311,7 @@ export default function Emails() {
             onClick={() => setShowSloppyDraft((prev) => !prev)}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#16191E] hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium text-zinc-800 dark:text-zinc-200 transition-colors cursor-pointer"
           >
-            <Eye size={14} className="text-blue-700 dark:text-blue-400" aria-hidden="true" />
+            <Eye size={14} className="text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
             <span>
               {showSloppyDraft ? 'View Professional Version' : 'Compare With Unclear Draft'}
             </span>
@@ -341,7 +341,7 @@ export default function Emails() {
         ) : (
           <div
             className={`rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 shadow-[0_8px_28px_rgba(9,9,11,0.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] overflow-hidden transition-all duration-300 ease-out ${
-              isWindowExpanded ? 'ring-2 ring-blue-600/30 dark:ring-blue-400/30' : 'max-w-5xl'
+              isWindowExpanded ? 'ring-2 ring-emerald-600/30 dark:ring-emerald-400/30' : 'max-w-5xl'
             }`}
           >
             {/* Email Window Header with Functional macOS Controls */}
@@ -527,7 +527,7 @@ export default function Emails() {
                         setFileAttached(true);
                         setSendAttempted(false);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 dark:bg-blue-500 dark:hover:bg-blue-400 text-white dark:text-zinc-950 text-xs font-medium transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-400 dark:hover:bg-emerald-300 text-white dark:text-zinc-950 text-xs font-medium transition-colors cursor-pointer"
                     >
                       <Paperclip size={13} />
                       <span>Attach Screenshot</span>
@@ -555,7 +555,7 @@ export default function Emails() {
                   </span>
                   {fileAttached && (
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#1E2229] border border-zinc-300 dark:border-zinc-700 text-xs font-medium text-zinc-800 dark:text-zinc-200">
-                      <Paperclip size={12} className="text-blue-700 dark:text-blue-400" />
+                      <Paperclip size={12} className="text-emerald-700 dark:text-emerald-400" />
                       <span>printer-error-204.png</span>
                     </span>
                   )}
@@ -567,7 +567,7 @@ export default function Emails() {
                   className={`group inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium border transition-all duration-150 ease-out active:scale-[0.98] cursor-pointer ${
                     emailSent
                       ? 'bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-400/30'
-                      : 'bg-blue-700 hover:bg-blue-800 dark:bg-blue-500 dark:hover:bg-blue-400 text-white dark:text-zinc-950 border-blue-800 dark:border-blue-400'
+                      : 'bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-400 dark:hover:bg-emerald-300 text-white dark:text-zinc-950 border-emerald-800 dark:border-emerald-300'
                   }`}
                 >
                   {emailSent ? (
@@ -595,7 +595,7 @@ export default function Emails() {
       {/* COMMON MISTAKES */}
       <section className="pb-16 mb-16 border-b border-zinc-300 dark:border-zinc-800">
         <div className="mb-8">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+          <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400 mb-2">
             Quality Checklist
           </p>
           <h2 className="text-2xl sm:text-3xl font-medium text-zinc-950 dark:text-white tracking-[-0.02em]">
@@ -619,24 +619,21 @@ export default function Emails() {
             <ul className="space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
               <li className="flex items-start gap-2.5">
                 <span className="text-rose-700 dark:text-rose-400 font-medium">•</span>
-                <span>Sending emails without a subject.</span>
+                <span>Be demanding</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-rose-700 dark:text-rose-400 font-medium">•</span>
-                <span>Using informal or disrespectful language.</span>
+                <span>Begin immediately with request</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-rose-700 dark:text-rose-400 font-medium">•</span>
-                <span>Writing extremely long paragraphs.</span>
+                <span>Forget important information</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-rose-700 dark:text-rose-400 font-medium">•</span>
-                <span>Forgetting attachments or important details.</span>
+                <span>Send and forget</span>
               </li>
-              <li className="flex items-start gap-2.5">
-                <span className="text-rose-700 dark:text-rose-400 font-medium">•</span>
-                <span>Sending messages without proofreading.</span>
-              </li>
+              
             </ul>
           </div>
 
@@ -655,24 +652,21 @@ export default function Emails() {
             <ul className="space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
               <li className="flex items-start gap-2.5">
                 <span className="text-emerald-700 dark:text-emerald-400 font-medium">•</span>
-                <span>Write descriptive subject lines.</span>
+                <span>Think before you write </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-emerald-700 dark:text-emerald-400 font-medium">•</span>
-                <span>Use polite and professional language.</span>
+                <span>Be Professional.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-emerald-700 dark:text-emerald-400 font-medium">•</span>
-                <span>Organize information into short paragraphs.</span>
+                <span>Be Concise</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <span className="text-emerald-700 dark:text-emerald-400 font-medium">•</span>
-                <span>Check all details before sending.</span>
+                <span>	Proofread</span>
               </li>
-              <li className="flex items-start gap-2.5">
-                <span className="text-emerald-700 dark:text-emerald-400 font-medium">•</span>
-                <span>Proofread the entire email.</span>
-              </li>
+              
             </ul>
           </div>
         </div>
@@ -698,7 +692,7 @@ export default function Emails() {
             href="https://www.linkedin.com/pulse/how-write-professional-email-get-ahead-by-linkedin-news"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 break-all"
+            className="group inline-flex items-center gap-1 text-sm font-medium text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 break-all"
           >
             <span>
               https://www.linkedin.com/pulse/how-write-professional-email-get-ahead-by-linkedin-news

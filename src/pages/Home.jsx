@@ -74,7 +74,17 @@ export default function Home() {
         'Professional video call etiquette',
         'Following up after meetings'
       ],
-      button: 'Explore Video Calls'
+      button: 'Explore Video Calls',
+      theme: {
+        card: 'bg-white dark:bg-[#16191E] border-zinc-300 dark:border-zinc-800 hover:border-blue-600/70 dark:hover:border-blue-500/50',
+        number: 'group-hover:text-blue-700 dark:group-hover:text-blue-400',
+        iconBox: 'bg-blue-50/80 text-blue-700 border-blue-200 dark:bg-blue-500/10 dark:text-blue-300 dark:border-blue-400/20',
+        tag: 'text-blue-700 dark:text-blue-400',
+        divider: 'border-zinc-200 dark:border-zinc-800',
+        check: 'text-blue-700 dark:text-blue-400',
+        button:
+          'border-zinc-300 group-hover:border-blue-700 dark:border-zinc-700 dark:group-hover:border-blue-500 bg-zinc-100 hover:bg-blue-700 group-hover:bg-blue-700 dark:bg-[#1E2229] dark:hover:bg-blue-500 dark:group-hover:bg-blue-500 text-zinc-900 hover:text-white group-hover:text-white dark:text-zinc-100 dark:hover:text-zinc-950 dark:group-hover:text-zinc-950 focus-visible:ring-blue-700'
+      }
     },
     {
       number: '02',
@@ -89,7 +99,17 @@ export default function Home() {
         'Customer support communication',
         'Incident updates and notifications'
       ],
-      button: 'Explore CRM'
+      button: 'Explore CRM',
+      theme: {
+        card: 'bg-white dark:bg-[#16191E] border-zinc-300 dark:border-zinc-800 hover:border-amber-500/70 dark:hover:border-amber-400/45',
+        number: 'group-hover:text-amber-600 dark:group-hover:text-amber-400',
+        iconBox: 'bg-amber-50/80 text-amber-700 border-amber-200/80 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-400/20',
+        tag: 'text-amber-700 dark:text-amber-400',
+        divider: 'border-zinc-200 dark:border-zinc-800',
+        check: 'text-amber-600 dark:text-amber-400',
+        button:
+          'border-zinc-300 group-hover:border-amber-600 dark:border-zinc-700 dark:group-hover:border-amber-400 bg-zinc-100 hover:bg-amber-600 group-hover:bg-amber-600 dark:bg-[#1E2229] dark:hover:bg-amber-400 dark:group-hover:bg-amber-400 text-zinc-900 hover:text-white group-hover:text-white dark:text-zinc-100 dark:hover:text-zinc-950 dark:group-hover:text-zinc-950 focus-visible:ring-amber-600'
+      }
     },
     {
       number: '03',
@@ -104,7 +124,17 @@ export default function Home() {
         'Professional greetings and closing',
         'Clear and concise communication'
       ],
-      button: 'Explore Emails'
+      button: 'Explore Emails',
+      theme: {
+        card: 'bg-white dark:bg-[#16191E] border-zinc-300 dark:border-zinc-800 hover:border-emerald-600/70 dark:hover:border-emerald-400/45',
+        number: 'group-hover:text-emerald-700 dark:group-hover:text-emerald-400',
+        iconBox: 'bg-emerald-50/80 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-400/20',
+        tag: 'text-emerald-700 dark:text-emerald-400',
+        divider: 'border-zinc-200 dark:border-zinc-800',
+        check: 'text-emerald-700 dark:text-emerald-400',
+        button:
+          'border-zinc-300 group-hover:border-emerald-700 dark:border-zinc-700 dark:group-hover:border-emerald-400 bg-zinc-100 hover:bg-emerald-700 group-hover:bg-emerald-700 dark:bg-[#1E2229] dark:hover:bg-emerald-400 dark:group-hover:bg-emerald-400 text-zinc-900 hover:text-white group-hover:text-white dark:text-zinc-100 dark:hover:text-zinc-950 dark:group-hover:text-zinc-950 focus-visible:ring-emerald-700'
+      }
     }
   ];
 
@@ -463,10 +493,10 @@ export default function Home() {
                           </p>
                           <div className="pt-2 border-t border-zinc-300 dark:border-zinc-700/80 flex flex-wrap gap-2">
                             <span className="text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-300 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-400/25">
-                              1. Acknowledge issue
+1. Acknowledge issue
                             </span>
                             <span className="text-[11px] px-2 py-0.5 rounded bg-white text-zinc-800 border border-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700">
-                              2. State clear resolution
+2. State clear resolution
                             </span>
                           </div>
                         </div>
@@ -542,7 +572,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TOPICS SECTION — Unified Cobalt Theme Cards */}
+      {/* TOPICS SECTION */}
       <section id="workplace-modules" className="py-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
@@ -564,23 +594,28 @@ export default function Home() {
         <div className="grid md:grid-cols-3 gap-6">
           {topics.map((topic) => {
             const Icon = topic.icon;
+            const { theme } = topic;
 
             return (
               <article
                 key={topic.route}
                 onClick={() => navigate(topic.route)}
-                className="group flex flex-col rounded-2xl bg-white dark:bg-[#16191E] border border-zinc-300 dark:border-zinc-800 hover:border-blue-600 dark:hover:border-blue-500/60 shadow-[0_3px_12px_rgba(9,9,11,0.06)] hover:shadow-[0_12px_28px_rgba(9,9,11,0.1)] dark:shadow-none hover:-translate-y-1 p-7 transition-all duration-200 ease-out cursor-pointer"
+                className={`group flex flex-col rounded-2xl border shadow-[0_3px_12px_rgba(9,9,11,0.06)] hover:shadow-[0_12px_28px_rgba(9,9,11,0.1)] dark:shadow-none hover:-translate-y-1 p-7 transition-all duration-200 ease-out cursor-pointer ${theme.card}`}
               >
                 <div className="flex items-center justify-between mb-6">
-                  <span className="text-3xl font-normal tracking-tight text-zinc-400 dark:text-zinc-700 transition-colors duration-200 group-hover:text-blue-700 dark:group-hover:text-blue-400">
+                  <span
+                    className={`text-3xl font-normal tracking-tight text-zinc-400 dark:text-zinc-700 transition-colors duration-200 ${theme.number}`}
+                  >
                     {topic.number}
                   </span>
-                  <div className="w-10 h-10 rounded-xl border flex items-center justify-center bg-blue-50 text-blue-700 border-blue-300 dark:bg-blue-500/10 dark:text-blue-300 dark:border-blue-400/25 transition-transform duration-200 ease-out group-hover:scale-105">
+                  <div
+                    className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-transform duration-200 ease-out group-hover:scale-105 ${theme.iconBox}`}
+                  >
                     <Icon size={18} aria-hidden="true" />
                   </div>
                 </div>
 
-                <p className="text-xs font-medium text-blue-700 dark:text-blue-400 mb-2">
+                <p className={`text-xs font-medium mb-2 ${theme.tag}`}>
                   {topic.tag}
                 </p>
 
@@ -592,7 +627,7 @@ export default function Home() {
                   {topic.description}
                 </p>
 
-                <div className="pt-5 border-t border-zinc-200 dark:border-zinc-800 mb-8">
+                <div className={`pt-5 border-t mb-8 ${theme.divider}`}>
                   <p className="text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-3">
                     What you'll learn
                   </p>
@@ -605,7 +640,7 @@ export default function Home() {
                       >
                         <Check
                           size={15}
-                          className="text-blue-700 dark:text-blue-400 shrink-0 mt-0.5"
+                          className={`shrink-0 mt-0.5 ${theme.check}`}
                           aria-hidden="true"
                         />
                         <span>{feature}</span>
@@ -620,7 +655,7 @@ export default function Home() {
                     e.stopPropagation();
                     navigate(topic.route);
                   }}
-                  className="mt-auto w-full px-4 py-3 rounded-lg border border-zinc-300 group-hover:border-blue-700 dark:border-zinc-700 dark:group-hover:border-blue-500 bg-zinc-100 hover:bg-blue-700 group-hover:bg-blue-700 dark:bg-[#1E2229] dark:hover:bg-blue-500 dark:group-hover:bg-blue-500 active:scale-[0.98] text-zinc-900 hover:text-white group-hover:text-white dark:text-zinc-100 dark:hover:text-zinc-950 dark:group-hover:text-zinc-950 font-medium transition-all duration-200 ease-out inline-flex items-center justify-between text-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+                  className={`mt-auto w-full px-4 py-3 rounded-lg border active:scale-[0.98] font-medium transition-all duration-200 ease-out inline-flex items-center justify-between text-sm cursor-pointer focus:outline-none focus-visible:ring-2 ${theme.button}`}
                 >
                   <span>{topic.button}</span>
                   <ArrowRight
